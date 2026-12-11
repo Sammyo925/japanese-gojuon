@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五十音完全攻略｜從零開始的日語發音與判讀教室</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC, Noto Sans JP, Noto Serif JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', '"Noto Sans JP"', 'sans-serif'],
+                        jp: ['"Noto Sans JP"', 'sans-serif'],
+                        serif: ['"Noto Serif JP"', 'serif'],
+                    },
+                    colors: {
+                        washi: '#FAF8F5',      // 和紙白
+                        ink: '#2B2B2B',        // 墨黑
+                        matcha: '#5B7A5E',     // 抹茶綠
+                        matchaLight: '#EBF0EC',
+                        sakura: '#D96B78',     // 櫻花粉紅
+                        sakuraLight: '#FDF2F3',
+                        indigoJp: '#3B5278',   // 藍染
+                        goldJp: '#C59B43',     // 金繼色
+                        sand: '#EFECE6'        // 枯山水沙色
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #2B2B2B;
+            background-image: radial-gradient(#E5E0D8 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* 日式方格稿紙格線效果 (原稿用紙風) */
+        .kana-grid-box {
+            position: relative;
+            background-color: #FFFFFF;
+            background-image: 
+                linear-gradient(to right, transparent 49.5%, #F3EFEA 49.5%, #F3EFEA 50.5%, transparent 50.5%),
+                linear-gradient(to bottom, transparent 49.5%, #F3EFEA 49.5%, #F3EFEA 50.5%, transparent 50.5%);
+        }
+        .kana-grid-box::after {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px dashed #E5DFD5;
+            pointer-events: none;
+            border-radius: 0.5rem;
+        }
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D1C9BE;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B5ACA0;
+        }
+        /* 卡片翻轉與微互動動畫 */
+        .kana-card {
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .kana-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -5px rgba(43, 43, 43, 0.08);
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.15); opacity: 0; }
+            100% { transform: scale(1.15); opacity: 0; }
+        }
+        .speaking-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px solid #5B7A5E;
+            animation: pulse-ring 1.2s infinite;
+        }
+        /* 筆順模擬動畫 */
+        @keyframes strokeDraw {
+            0% { clip-path: inset(0 100% 100% 0); opacity: 0.3; }
+            50% { clip-path: inset(0 0 50% 0); opacity: 0.8; }
+            100% { clip-path: inset(0 0 0 0); opacity: 1; }
+        }
+        .animate-stroke {
+            animation: strokeDraw 1.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-matcha selection:text-white">
+
+    <!-- 頂部導覽列與進度條 -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Logo 標題 -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-matcha text-white flex items-center justify-center font-serif font-bold text-xl shadow-sm">
+                        あ
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg sm:text-xl tracking-tight text-ink flex items-center gap-2">
+                            五十音完全攻略
+                            <span class="hidden sm:inline-block text-xs font-medium px-2 py-0.5 rounded-full bg-matchaLight text-matcha">從零開始</span>
+                        </h1>
+                        <p class="text-xs text-stone-500">聽覺 × 視覺聯想 × 易混淆特訓</p>
+                    </div>
+                </div>
+
+                <!-- 語速控制與進度摘要 -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <!-- 語速切換按鈕 -->
+                    <button id="speedToggleBtn" onclick="toggleSpeechRate()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-stone-100 hover:bg-stone-200 text-stone-700 transition border border-stone-200" title="切換語音朗讀速度">
+                        <i class="fa-solid fa-gauge-high text-matcha" id="speedIcon"></i>
+                        <span id="speedLabel">語速：正常 (1.0x)</span>
+                    </button>
+
+                    <!-- 熟練度進度顯示 -->
+                    <div class="flex items-center gap-2 bg-sand px-3 py-1.5 rounded-full border border-stone-200/70">
+                        <div class="text-xs font-medium text-stone-600 hidden md:block">已掌握</div>
+                        <div class="w-16 sm:w-24 h-2 bg-stone-200 rounded-full overflow-hidden">
+                            <div id="masteryBar" class="h-full bg-matcha transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <span id="masteryText" class="text-xs font-bold text-matcha">0/46</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 語音引擎提示橫幅 (僅當不支援日語語音時顯示) -->
+            <div id="voiceWarningBanner" class="hidden mt-2 px-3 py-1.5 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800 flex items-center justify-between">
+                <span><i class="fa-solid fa-circle-info mr-1.5"></i>您的瀏覽器未偵測到內建日語語音包，系統已自動啟用清脆提示音效與發音指引。建議使用 Chrome / Edge / Safari 獲得最佳真人發音體驗。</span>
+                <button onclick="document.getElementById('voiceWarningBanner').classList.add('hidden')" class="text-amber-600 hover:text-amber-900 ml-2"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- 主分頁導覽 (Tabs) -->
+            <nav class="flex gap-1 sm:gap-2 mt-3 pt-2 border-t border-stone-100 overflow-x-auto no-scrollbar">
+                <button onclick="switchTab('learn')" id="tab-learn" class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-matcha text-white shadow-sm">
+                    <i class="fa-solid fa-seedling"></i>
+                    <span>階段學習</span>
+                </button>
+                <button onclick="switchTab('chart')" id="tab-chart" class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-table-cells"></i>
+                    <span>五十音總表</span>
+                </button>
+                <button onclick="switchTab('confusing')" id="tab-confusing" class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>易混淆特訓</span>
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>互動測驗</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+        <!-- ========================================== -->
+        <!-- 分頁 1：階段式學習模式 (從零開始)             -->
+        <!-- ========================================== -->
+        <section id="view-learn" class="space-y-6">
+            <!-- 單元選擇器 -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200/80">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h2 class="text-base font-bold text-ink flex items-center gap-2">
+                            <span class="w-2 h-5 bg-matcha rounded-full"></span>
+                            選擇學習單元（按行漸進）
+                        </h2>
+                        <p class="text-xs text-stone-500 mt-0.5">點擊下方各行開始學習，點擊假名卡片即可聆聽發音並查看字源記憶口訣</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="playCurrentRowSequence()" class="px-3 py-1.5 rounded-xl bg-matchaLight hover:bg-matcha text-matcha hover:text-white text-xs font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-play"></i> 連播本行發音
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 行數按鈕列 -->
+                <div id="rowSelectorContainer" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+                    <!-- JS 動態生成 10 行按鈕 -->
+                </div>
+            </div>
+
+            <!-- 當前單元介紹橫幅 -->
+            <div id="currentLessonHeader" class="bg-gradient-to-r from-matcha to-[#48654B] text-white rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span id="lessonBadge" class="px-2.5 py-0.5 bg-white/20 rounded-full text-xs font-bold">第 1 課 · 母音基礎</span>
+                        <span id="lessonProgressBadge" class="text-xs text-white/80">已熟練 0/5 字</span>
+                    </div>
+                    <h3 id="lessonTitle" class="text-xl sm:text-2xl font-bold tracking-wide">あ行（a · i · u · e · o）</h3>
+                    <p id="lessonDesc" class="text-sm text-white/90 mt-1">日語所有發音的基石！請注意「う (u)」嘴唇不要像中文「烏」那樣嘟起，而是自然微張放鬆。</p>
+                </div>
+                <button onclick="startRowQuiz()" class="shrink-0 px-4 py-2.5 bg-white text-matcha hover:bg-stone-50 font-bold text-sm rounded-xl shadow transition flex items-center gap-2">
+                    <i class="fa-solid fa-bolt"></i> 測驗本行假名
+                </button>
+            </div>
+
+            <!-- 當前行的假名詳細學習卡片網格 -->
+            <div id="lessonCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <!-- JS 動態生成 5 張學習卡片 -->
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 分頁 2：完整五十音總覽表 (清音/濁音/拗音)     -->
+        <!-- ========================================== -->
+        <section id="view-chart" class="hidden space-y-5">
+            <!-- 控制工具列 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200/80 flex flex-wrap items-center justify-between gap-3">
+                <!-- 類別切換：清音 / 濁音半濁音 / 拗音 -->
+                <div class="flex bg-stone-100 p-1 rounded-xl">
+                    <button onclick="setChartCategory('seion')" id="cat-seion" class="chart-cat-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-ink shadow-sm transition">清音 (46字)</button>
+                    <button onclick="setChartCategory('dakuon')" id="cat-dakuon" class="chart-cat-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-stone-600 hover:text-ink transition">濁音·半濁音 (25字)</button>
+                    <button onclick="setChartCategory('youon')" id="cat-youon" class="chart-cat-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-stone-600 hover:text-ink transition">拗音 (33字)</button>
+                </div>
+
+                <!-- 顯示模式切換：雙拼 / 純平假名 / 純片假名 -->
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-stone-500 hidden sm:inline">字形顯示：</span>
+                    <div class="flex bg-stone-100 p-1 rounded-xl">
+                        <button onclick="setChartDisplay('both')" id="disp-both" class="chart-disp-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-matcha text-white shadow-sm transition">平 + 片對照</button>
+                        <button onclick="setChartDisplay('hiragana')" id="disp-hiragana" class="chart-disp-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-ink transition">平假名</button>
+                        <button onclick="setChartDisplay('katakana')" id="disp-katakana" class="chart-disp-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-ink transition">片假名</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 提示說明 -->
+            <div class="flex items-center justify-between text-xs text-stone-500 px-1">
+                <span><i class="fa-solid fa-volume-high text-matcha mr-1"></i> 點擊任一格子即可聆聽標準發音，點擊右上角書本圖示可開啟記憶詳情卡。</span>
+                <span class="hidden sm:inline"><span class="inline-block w-2 h-2 rounded-full bg-matcha mr-1"></span>綠點代表已熟練</span>
+            </div>
+
+            <!-- 總表容器 -->
+            <div class="bg-white rounded-2xl p-3 sm:p-6 shadow-sm border border-stone-200/80 overflow-x-auto">
+                <div id="chartGridContainer" class="min-w-[320px]">
+                    <!-- JS 動態生成五十音表 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 分頁 3：易混淆字形特訓 (台灣初學者痛點解析)    -->
+        <!-- ========================================== -->
+        <section id="view-confusing" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-bold text-ink flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass text-sakura"></i>
+                        初學者「雙胞胎假名」辨識特訓
+                    </h2>
+                    <p class="text-xs sm:text-sm text-stone-500 mt-1">平假名的「ぬ/め、わ/ね/れ」與片假名的「シ/ツ、ソ/ン」總是分不清楚？透過口訣與筆順方向徹底破解！</p>
+                </div>
+                <button onclick="startConfusingQuiz()" class="shrink-0 px-4 py-2.5 bg-sakura hover:bg-[#c55a67] text-white font-bold text-sm rounded-xl shadow-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-fire"></i> 開始魔鬼辨識測驗
+                </button>
+            </div>
+
+            <!-- 易混淆群組卡片列表 -->
+            <div id="confusingGroupsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- JS 動態生成易混淆對比卡片 -->
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 分頁 4：互動式判讀與聽力測驗                  -->
+        <!-- ========================================== -->
+        <section id="view-quiz" class="hidden max-w-3xl mx-auto space-y-6">
+            <!-- 測驗設定面板 -->
+            <div id="quizSetupPanel" class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200/80 space-y-6">
+                <div class="text-center border-b border-stone-100 pb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-indigoJp/10 text-indigoJp flex items-center justify-center text-2xl mx-auto mb-2">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-ink">五十音隨堂測驗</h2>
+                    <p class="text-xs sm:text-sm text-stone-500 mt-1">自由選擇題型與測驗範圍，透過主動回憶強化大腦連結</p>
+                </div>
+
+                <!-- 1. 選擇題型 -->
+                <div>
+                    <label class="block text-sm font-bold text-ink mb-2">1. 選擇測驗題型</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="selectQuizType('read_romaji')" id="qtype-read_romaji" class="qtype-btn p-3.5 rounded-xl border-2 border-matcha bg-matchaLight/50 text-left transition">
+                            <div class="font-bold text-sm text-ink flex items-center justify-between">
+                                <span><i class="fa-solid fa-font text-matcha mr-2"></i>看字選音（判讀）</span>
+                                <i class="fa-solid fa-circle-check text-matcha check-icon"></i>
+                            </div>
+                            <p class="text-xs text-stone-500 mt-1">顯示假名，選出正確的羅馬拼音</p>
+                        </button>
+
+                        <button onclick="selectQuizType('listen_kana')" id="qtype-listen_kana" class="qtype-btn p-3.5 rounded-xl border-2 border-stone-200 hover:border-stone-300 text-left transition">
+                            <div class="font-bold text-sm text-ink flex items-center justify-between">
+                                <span><i class="fa-solid fa-headphones text-indigoJp mr-2"></i>聽音辨字（聽力）</span>
+                                <i class="fa-solid fa-circle-check text-matcha check-icon hidden"></i>
+                            </div>
+                            <p class="text-xs text-stone-500 mt-1">聆聽日語發音，選出對應的假名</p>
+                        </button>
+
+                        <button onclick="selectQuizType('match_kana')" id="qtype-match_kana" class="qtype-btn p-3.5 rounded-xl border-2 border-stone-200 hover:border-stone-300 text-left transition">
+                            <div class="font-bold text-sm text-ink flex items-center justify-between">
+                                <span><i class="fa-solid fa-right-left text-goldJp mr-2"></i>平片假名配對</span>
+                                <i class="fa-solid fa-circle-check text-matcha check-icon hidden"></i>
+                            </div>
+                            <p class="text-xs text-stone-500 mt-1">平假名與片假名互相轉換判讀</p>
+                        </button>
+
+                        <button onclick="selectQuizType('confusing_only')" id="qtype-confusing_only" class="qtype-btn p-3.5 rounded-xl border-2 border-stone-200 hover:border-stone-300 text-left transition">
+                            <div class="font-bold text-sm text-ink flex items-center justify-between">
+                                <span><i class="fa-solid fa-eye text-sakura mr-2"></i>易混淆字形專攻</span>
+                                <i class="fa-solid fa-circle-check text-matcha check-icon hidden"></i>
+                            </div>
+                            <p class="text-xs text-stone-500 mt-1">專考 シ/ツ、ソ/ン、ぬ/め 等雙胞胎字</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. 選擇字體與範圍 -->
+                <div id="quizScopeSection" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-ink mb-2">2. 測驗字體</label>
+                        <select id="quizScriptSelect" class="w-full p-3 rounded-xl border border-stone-200 bg-stone-50 text-sm font-medium focus:outline-none focus:border-matcha">
+                            <option value="mixed">平假名 + 片假名 混合</option>
+                            <option value="hiragana">僅測驗 平假名 (あいう)</option>
+                            <option value="katakana">僅測驗 片假名 (アイウ)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-ink mb-2">3. 測驗範圍</label>
+                        <select id="quizRangeSelect" class="w-full p-3 rounded-xl border border-stone-200 bg-stone-50 text-sm font-medium focus:outline-none focus:border-matcha">
+                            <option value="all_seion">全部清音 (46字)</option>
+                            <option value="row_0">第1課：あ行 (a-o)</option>
+                            <option value="row_1">第2課：か行 (ka-ko)</option>
+                            <option value="row_2">第3課：さ行 (sa-so)</option>
+                            <option value="row_3">第4課：た行 (ta-to)</option>
+                            <option value="row_4">第5課：な行 (na-no)</option>
+                            <option value="row_5">第6課：は行 (ha-ho)</option>
+                            <option value="row_6">第7課：ま行 (ma-mo)</option>
+                            <option value="row_7">第8課：や行 (ya-yo)</option>
+                            <option value="row_8">第9課：ら行 (ra-ro)</option>
+                            <option value="row_9">第10課：わ行·ん (wa-n)</option>
+                            <option value="dakuon">濁音 · 半濁音 (が-ぽ)</option>
+                            <option value="youon">拗音 (きゃ-りょ)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 開始測驗按鈕 -->
+                <button onclick="startQuiz()" class="w-full py-3.5 bg-matcha hover:bg-[#4b674e] text-white font-bold text-base rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-play"></i> 開始測驗（共 10 題）
+                </button>
+
+                <!-- 歷史紀錄統計 -->
+                <div class="pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                    <span>累計答題數：<strong id="statTotalAnswered" class="text-ink">0</strong> 題</span>
+                    <span>歷史平均正確率：<strong id="statAccuracy" class="text-matcha">0%</strong></span>
+                    <button onclick="resetProgressData()" class="text-stone-400 hover:text-sakura underline">重置學習紀錄</button>
+                </div>
+            </div>
+
+            <!-- 測驗進行中畫面 -->
+            <div id="quizActivePanel" class="hidden bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200/80">
+                <!-- 頂部進度條與離開按鈕 -->
+                <div class="flex items-center justify-between gap-4 mb-6">
+                    <button onclick="quitQuiz()" class="text-stone-400 hover:text-ink text-sm flex items-center gap-1">
+                        <i class="fa-solid fa-arrow-left"></i> 結束
+                    </button>
+                    <div class="flex-1 h-2.5 bg-stone-100 rounded-full overflow-hidden">
+                        <div id="quizProgressBar" class="h-full bg-matcha transition-all duration-300" style="width: 10%"></div>
+                    </div>
+                    <span id="quizCounterText" class="text-sm font-bold text-stone-600">1 / 10</span>
+                </div>
+
+                <!-- 題目提示標籤 -->
+                <div class="text-center mb-2">
+                    <span id="quizPromptHint" class="inline-block px-3 py-1 rounded-full bg-stone-100 text-stone-600 text-xs font-bold">
+                        請選出正確的羅馬拼音
+                    </span>
+                </div>
+
+                <!-- 題目主視覺區 -->
+                <div class="flex flex-col items-center justify-center my-6">
+                    <div id="quizQuestionDisplay" class="kana-grid-box w-36 h-36 sm:w-44 sm:h-44 rounded-3xl border-2 border-stone-200 flex items-center justify-center shadow-inner cursor-pointer hover:border-matcha transition" onclick="replayQuizAudio()">
+                        <!-- 動態顯示假名或喇叭圖示 -->
+                    </div>
+                    <button id="quizAudioBtn" onclick="replayQuizAudio()" class="mt-3 px-4 py-1.5 rounded-full bg-matchaLight text-matcha hover:bg-matcha hover:text-white text-xs font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-volume-high"></i> 再聽一次發音
+                    </button>
+                </div>
+
+                <!-- 四個選項按鈕 -->
+                <div id="quizOptionsGrid" class="grid grid-cols-2 gap-3 sm:gap-4 mt-6">
+                    <!-- JS 動態生成 4 個選項 -->
+                </div>
+
+                <!-- 答題回饋與解析框 -->
+                <div id="quizFeedbackBox" class="hidden mt-6 p-4 rounded-xl border text-sm">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <div id="quizFeedbackTitle" class="font-bold text-base mb-1"></div>
+                            <p id="quizFeedbackDetail" class="text-xs sm:text-sm opacity-90"></p>
+                        </div>
+                        <button onclick="nextQuizQuestion()" class="shrink-0 px-4 py-2 rounded-lg bg-ink text-white font-bold text-xs sm:text-sm hover:bg-stone-700 transition">
+                            下一題 <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 測驗結算畫面 -->
+            <div id="quizResultPanel" class="hidden bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200/80 text-center space-y-6">
+                <div id="resultTrophyIcon" class="w-20 h-20 rounded-full bg-goldJp/15 text-goldJp flex items-center justify-center text-4xl mx-auto">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-ink">測驗完成！</h3>
+                    <p id="resultComment" class="text-sm text-stone-500 mt-1">太棒了，你的判讀能力越來越敏銳了！</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 max-w-md mx-auto bg-sand p-4 rounded-2xl">
+                    <div>
+                        <div class="text-xs text-stone-500">本次得分</div>
+                        <div id="resultScore" class="text-2xl font-black text-matcha mt-0.5">100</div>
+                    </div>
+                    <div class="border-x border-stone-300/60">
+                        <div class="text-xs text-stone-500">答對題數</div>
+                        <div id="resultCorrectCount" class="text-2xl font-black text-ink mt-0.5">10/10</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-stone-500">新熟練假名</div>
+                        <div id="resultNewMastered" class="text-2xl font-black text-indigoJp mt-0.5">+3</div>
+                    </div>
+                </div>
+
+                <!-- 錯題複習區 -->
+                <div id="wrongAnswersSection" class="hidden text-left bg-sakuraLight/60 border border-sakura/20 rounded-2xl p-4">
+                    <h4 class="text-sm font-bold text-sakura mb-2"><i class="fa-solid fa-circle-exclamation mr-1"></i> 本次錯題複習（點擊發音）</h4>
+                    <div id="wrongAnswersList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                    <button onclick="startQuiz()" class="px-6 py-3 bg-matcha hover:bg-[#4b674e] text-white font-bold text-sm rounded-xl shadow transition">
+                        <i class="fa-solid fa-rotate-right mr-1.5"></i> 再測驗一次
+                    </button>
+                    <button onclick="backToQuizSetup()" class="px-6 py-3 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm rounded-xl transition">
+                        返回測驗設定
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 假名詳細記憶卡與筆順動畫彈窗 (Modal)          -->
+    <!-- ========================================== -->
+    <div id="kanaDetailModal" class="fixed inset-0 z-50 hidden bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeKanaModal(event)">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-100 transform transition-all" onclick="event.stopPropagation()">
+            <!-- 頂部關閉與熟練標記按鈕 -->
+            <div class="flex items-center justify-between mb-4">
+                <span id="modalRowBadge" class="px-3 py-1 rounded-full bg-stone-100 text-stone-600 text-xs font-bold">あ行 · 清音</span>
+                <div class="flex items-center gap-2">
+                    <button id="modalMasterBtn" onclick="toggleCurrentModalMastery()" class="px-3 py-1 rounded-full text-xs font-bold border transition flex items-center gap-1">
+                        <i class="fa-solid fa-check"></i> <span>標記已熟練</span>
+                    </button>
+                    <button onclick="closeKanaModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 雙字形展示區 (平假名 + 片假名 + 羅馬拼音) -->
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <!-- 平假名方格 -->
+                <div class="flex flex-col items-center">
+                    <div class="kana-grid-box w-28 h-28 rounded-2xl border-2 border-stone-200 flex items-center justify-center cursor-pointer hover:border-matcha group" onclick="playModalAudio()">
+                        <span id="modalHiragana" class="font-jp text-6xl font-bold text-ink group-hover:scale-105 transition-transform">あ</span>
+                    </div>
+                    <span class="text-xs font-bold text-stone-500 mt-1.5">平假名 (Hiragana)</span>
+                </div>
+                <!-- 片假名方格 -->
+                <div class="flex flex-col items-center">
+                    <div class="kana-grid-box w-28 h-28 rounded-2xl border-2 border-stone-200 flex items-center justify-center cursor-pointer hover:border-indigoJp group" onclick="playModalAudio()">
+                        <span id="modalKatakana" class="font-jp text-6xl font-bold text-indigoJp group-hover:scale-105 transition-transform">ア</span>
+                    </div>
+                    <span class="text-xs font-bold text-stone-500 mt-1.5">片假名 (Katakana)</span>
+                </div>
+            </div>
+
+            <!-- 發音與筆順動畫控制列 -->
+            <div class="flex items-center justify-center gap-3 mb-5">
+                <div class="px-4 py-2 rounded-xl bg-sand font-mono font-bold text-xl text-ink tracking-wider">
+                    <span id="modalRomaji">a</span>
+                </div>
+                <button onclick="playModalAudio()" class="px-4 py-2 rounded-xl bg-matcha hover:bg-[#4b674e] text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-volume-high"></i> 聆聽發音
+                </button>
+                <button onclick="triggerStrokeReplay()" class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs transition flex items-center gap-1.5" title="重播筆順動態示意">
+                    <i class="fa-solid fa-pen-fancy text-goldJp"></i> 筆順演示
+                </button>
+            </div>
+
+            <!-- 字源與聯想記憶口訣 -->
+            <div class="bg-washi rounded-2xl p-4 border border-stone-200/80 space-y-2.5">
+                <div class="flex items-center gap-2 text-xs font-bold text-matcha">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span>台灣人超好記 · 字源與聯想口訣</span>
+                </div>
+                <p id="modalMnemonic" class="text-sm text-ink leading-relaxed">
+                    平假名「あ」像一個女孩（安）轉身跳舞的樣子；片假名「ア」來自「阿」的左耳旁，發音都是 a！
+                </p>
+                <div class="pt-2 border-t border-stone-200/60 flex items-center justify-between text-xs text-stone-500">
+                    <span id="modalOrigin">字源：安（平） / 阿（片）</span>
+                    <span id="modalStrokeInfo">筆畫數：平 3 畫 · 片 2 畫</span>
+                </div>
+            </div>
+
+            <!-- 單字範例 -->
+            <div id="modalExampleBox" class="mt-3 bg-matchaLight/50 rounded-xl p-3 flex items-center justify-between cursor-pointer hover:bg-matchaLight transition" onclick="playModalExampleAudio()">
+                <div>
+                    <div class="text-[11px] font-bold text-matcha">實用單字例（點擊發音）</div>
+                    <div class="text-sm font-bold text-ink mt-0.5">
+                        <span id="modalExWord" class="font-jp text-base mr-1">あめ</span>
+                        <span id="modalExMeaning" class="text-stone-600 font-normal">（雨 / 糖果）</span>
+                    </div>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-white text-matcha flex items-center justify-center shadow-xs">
+                    <i class="fa-solid fa-volume-low"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁尾 -->
+    <footer class="mt-12 py-6 border-t border-stone-200/80 text-center text-xs text-stone-400">
+        <p>五十音完全攻略 · 專為繁體中文初學者打造的互動式日語發音學習平台</p>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- 核心資料庫與應用程式邏輯 (JavaScript)         -->
+    <!-- ========================================== -->
+    <script>
+        // ----------------------------------------------------------------
+        // 1. 完整五十音資料庫 (包含清音、濁音/半濁音、拗音、字源口訣、例字)
+        // ----------------------------------------------------------------
+        const LESSON_INFO = [
+            { id: 0, rowName: 'あ行', romajiRange: 'a · i · u · e · o', badge: '第 1 課 · 母音基礎', desc: '日語所有發音的基石！注意「う (u)」嘴唇不嘟起，保持自然放鬆微開。' },
+            { id: 1, rowName: 'か行', romajiRange: 'ka · ki · ku · ke · ko', badge: '第 2 課 · 清音子音 K', desc: '子音「k」加上母音。在字首時送氣較明顯，在字中則會變得較輕柔（接近 g 的不送氣音）。' },
+            { id: 2, rowName: 'さ行', romajiRange: 'sa · shi · su · se · so', badge: '第 3 課 · 清音子音 S', desc: '特別注意「し」唸作 shi（類似中文「西」），「す」唸作 su（嘴唇微扁的「思」）。' },
+            { id: 3, rowName: 'た行', romajiRange: 'ta · chi · tsu · te · to', badge: '第 4 課 · 清音子音 T', desc: '本行有兩個特殊音：「ち」唸 chi（七），「つ」唸 tsu（類似「次」但帶點 u 的音）。' },
+            { id: 4, rowName: 'な行', romajiRange: 'na · ni · nu · ne · no', badge: '第 5 課 · 鼻音子音 N', desc: '舌尖輕抵上齒齦發鼻音。注意「ぬ」和「ね」尾巴都有一個小打結！' },
+            { id: 5, rowName: 'は行', romajiRange: 'ha · hi · fu · he · ho', badge: '第 6 課 · 氣音子音 H', desc: '特別注意「ふ (fu)」！上下唇微靠近吹氣，不要用上排牙齒咬下嘴唇（非英文 F）。' },
+            { id: 6, rowName: 'ま行', romajiRange: 'ma · mi · mu · me · mo', badge: '第 7 課 · 雙唇鼻音 M', desc: '雙唇輕閉發鼻音。注意「め」跟な行的「ぬ」長得很像，但「め」沒有小圈圈喔！' },
+            { id: 7, rowName: 'や行', romajiRange: 'ya · yu · yo', badge: '第 8 課 · 半母音 Y', desc: 'や行只有三個音（yi 與 ye 在現代日語中已淘汰），也是構成「拗音」的重要元素。' },
+            { id: 8, rowName: 'ら行', romajiRange: 'ra · ri · ru · re · ro', badge: '第 9 課 · 彈舌音 R', desc: '日語的 R 音不是英文捲舌音，而是舌尖輕彈一下上顎（介於中文 L 與 R 之間）。' },
+            { id: 9, rowName: 'わ行·ん', romajiRange: 'wa · wo · n', badge: '第 10 課 · 結尾與撥音', desc: '「を (wo)」現代通常直接唸作 o，專門當作助詞使用；「ん (n)」是唯一獨立鼻音，不單獨出現在字首。' }
+        ];
+
+        // 清音 46 字完整資料
+        const SEION_DATA = [
+            // 0: あ行
+            { id: 'a', row: 0, col: 0, h: 'あ', k: 'ア', r: 'a', origin: '安 / 阿', strokes: '平3·片2', mnemonic: '平假名「あ」像女孩（安）優雅轉身跳舞；片假名「ア」取自「阿」的左耳旁，都唸 a！', ex: 'あめ', exMean: '雨 / 糖果' },
+            { id: 'i', row: 0, col: 1, h: 'い', k: 'イ', r: 'i', origin: '以 / 伊', strokes: '平2·片2', mnemonic: '「い」就像中文「以」的左半邊，兩個人並肩站著；片假名「イ」則是「伊」的單人旁，唸 i（衣）。', ex: 'いぬ', exMean: '狗' },
+            { id: 'u', row: 0, col: 2, h: 'う', k: 'ウ', r: 'u', origin: '宇 / 宇', strokes: '平2·片3', mnemonic: '「う」像一個人彎腰駝背在「嗚嗚」哭；片假名「ウ」則是「宇」上面的寶蓋頭。', ex: 'うみ', exMean: '大海' },
+            { id: 'e', row: 0, col: 3, h: 'え', k: 'エ', r: 'e', origin: '衣 / 江', strokes: '平2·片3', mnemonic: '「え」像一個人驚訝地喊「欸～？」；片假名「エ」就是中文的「工」字，工程師唸 e！', ex: 'えき', exMean: '車站' },
+            { id: 'o', row: 0, col: 4, h: 'お', k: 'オ', r: 'o', origin: '於 / 於', strokes: '平3·片3', mnemonic: '「お」像「於」的草寫，上面戴頂帽子還多一點；片假名「オ」像中文的「才」，才子唸 o（喔）！', ex: 'おちゃ', exMean: '茶' },
+            
+            // 1: か行
+            { id: 'ka', row: 1, col: 0, h: 'か', k: 'カ', r: 'ka', origin: '加 / 加', strokes: '平3·片2', mnemonic: '兩者都來自中文的「加」！平假名「か」多了一點，片假名「カ」就是「力」，用力「卡」住！', ex: 'かさ', exMean: '雨傘' },
+            { id: 'ki', row: 1, col: 1, h: 'き', k: 'キ', r: 'ki', origin: '幾 / 幾', strokes: '平4·片3', mnemonic: '長得超像一把「鑰匙（Key）」！上下兩條齒痕，唸法剛好就是英文的 Key（ki）！', ex: 'きた', exMean: '北方' },
+            { id: 'ku', row: 1, col: 2, h: 'く', k: 'ク', r: 'ku', origin: '久 / 久', strokes: '平1·片2', mnemonic: '「く」像一張張開哭泣的嘴巴（＜），唸起來就是「哭（ku）」！片假名「ク」像「久」的左半邊。', ex: 'くも', exMean: '雲 / 蜘蛛' },
+            { id: 'ke', row: 1, col: 3, h: 'け', k: 'ケ', r: 'ke', origin: '計 / 介', strokes: '平3·片3', mnemonic: '「け」像中文「計」的草寫，左邊言字旁變成一豎；片假名「ケ」像竹子的一半（竹 ke）。', ex: 'けさ', exMean: '今天早上' },
+            { id: 'ko', row: 1, col: 4, h: 'こ', k: 'コ', r: 'ko', origin: '己 / 己', strokes: '平2·片2', mnemonic: '「こ」是上下兩條平行線，像兩條「蝌（ko）」蚪；片假名「コ」是轉角，轉角遇到 ko！', ex: 'こども', exMean: '小孩' },
+
+            // 2: さ行
+            { id: 'sa', row: 2, col: 0, h: 'さ', k: 'サ', r: 'sa', origin: '左 / 散', strokes: '平3·片3', mnemonic: '「さ」跟「き」很像但只有一橫，像灑水壺「灑（sa）」水；片假名「サ」就是中文的草字頭（艹）。', ex: 'さくら', exMean: '櫻花' },
+            { id: 'shi', row: 2, col: 1, h: 'し', k: 'シ', r: 'shi', origin: '之 / 之', strokes: '平1·片3', mnemonic: '「し」像一根倒過來的「吸（shi）」管；片假名「シ」像三滴水（氵），溪水也是 shi！', ex: 'しろ', exMean: '白色 / 城堡' },
+            { id: 'su', row: 2, col: 2, h: 'す', k: 'ス', r: 'su', origin: '寸 / 須', strokes: '平2·片2', mnemonic: '「す」中間打個結，像絲瓜藤蔓捲起來；片假名「ス」像一個人正在跑步衝刺（Speed su）。', ex: 'すし', exMean: '壽司' },
+            { id: 'se', row: 2, col: 3, h: 'せ', k: 'セ', r: 'se', origin: '世 / 世', strokes: '平3·片2', mnemonic: '兩者都來自中文的「世」！平假名「せ」保留三筆，片假名「セ」更精簡成兩筆，唸 se。', ex: 'せかい', exMean: '世界' },
+            { id: 'so', row: 2, col: 4, h: 'そ', k: 'ソ', r: 'so', origin: '曾 / 曾', strokes: '平1·片2', mnemonic: '「そ」一筆畫到底像「Z」加「C」；片假名「ソ」是「曾」上面兩點，注意筆畫是由上往下撇！', ex: 'そら', exMean: '天空' },
+
+            // 3: た行
+            { id: 'ta', row: 3, col: 0, h: 'た', k: 'タ', r: 'ta', origin: '太 / 多', strokes: '平4·片3', mnemonic: '「た」左邊是「十」，右邊是「こ」，合起來就像英文的「ta」！片假名「タ」就是「夕陽」的「夕」。', ex: 'たまご', exMean: '雞蛋' },
+            { id: 'chi', row: 3, col: 1, h: 'ち', k: 'チ', r: 'chi', origin: '知 / 千', strokes: '平2·片3', mnemonic: '「ち」長得超像數字「5」，但日語唸「七（chi）」！片假名「チ」長得像中文的「千」。', ex: 'ちず', exMean: '地圖' },
+            { id: 'tsu', row: 3, col: 2, h: 'つ', k: 'ツ', r: 'tsu', origin: '川 / 川', strokes: '平1·片3', mnemonic: '「つ」像海嘯（Tsunami）捲起的巨浪；片假名「ツ」像微笑的臉（^_^），筆畫是由上往下點喔！', ex: 'つき', exMean: '月亮' },
+            { id: 'te', row: 3, col: 3, h: 'て', k: 'テ', r: 'te', origin: '天 / 天', strokes: '平1·片3', mnemonic: '「て」像一隻伸出來的「手（日語手就唸 te）」；片假名「テ」上面兩橫像「天」字變形。', ex: 'てがみ', exMean: '信件' },
+            { id: 'to', row: 3, col: 4, h: 'と', k: 'ト', r: 'to', origin: '止 / 止', strokes: '平2·片2', mnemonic: '「と」像一根紅蘿蔔（carrot）或腳趾頭（toe）；片假名「ト」就是中文的「卜」字，蘿蔔唸 to！', ex: 'とり', exMean: '鳥' },
+
+            // 4: な行
+            { id: 'na', row: 4, col: 0, h: 'な', k: 'ナ', r: 'na', origin: '奈 / 奈', strokes: '平4·片2', mnemonic: '兩者都來自「奈」！片假名「ナ」就是「奈」的前兩筆（一撇一橫），大聲喊「那（na）個！」', ex: 'なつ', exMean: '夏天' },
+            { id: 'ni', row: 4, col: 1, h: 'に', k: 'ニ', r: 'ni', origin: '仁 / 二', strokes: '平3·片2', mnemonic: '「に」右邊就是「二」，片假名「ニ」更是直接寫成「二」！日語的「二」剛好就唸 ni！', ex: 'にく', exMean: '肉' },
+            { id: 'nu', row: 4, col: 2, h: 'ぬ', k: 'ヌ', r: 'nu', origin: '奴 / 奴', strokes: '平2·片2', mnemonic: '「ぬ」來自「奴」，右邊像筷子夾起「麵條（Noodle）」還打個圈；片假名「ヌ」就是「又」字！', ex: 'ぬの', exMean: '布料' },
+            { id: 'ne', row: 4, col: 3, h: 'ね', k: 'ネ', r: 'ne', origin: '祢 / 祢', strokes: '平2·片4', mnemonic: '「ね」左邊一豎像「貓（Neko）」站起來，尾巴還捲個圈；片假名「ネ」就是示字旁（礻）。', ex: 'ねこ', exMean: '貓' },
+            { id: 'no', row: 4, col: 4, h: 'の', k: 'ノ', r: 'no', origin: '乃 / 乃', strokes: '平1·片1', mnemonic: '「の」就是台灣招牌超常見的「の」（表示「的」），像禁止標誌（No）；片假名「ノ」一撇就搞定！', ex: 'のみもの', exMean: '飲料' },
+
+            // 5: は行
+            { id: 'ha', row: 5, col: 0, h: 'は', k: 'ハ', r: 'ha', origin: '波 / 八', strokes: '平3·片2', mnemonic: '「は」像一個人張嘴「哈（ha）」大笑；片假名「ハ」就是中文的「八」，八哥鳥哈哈笑！', ex: 'はな', exMean: '花 / 鼻子' },
+            { id: 'hi', row: 5, col: 1, h: 'ひ', k: 'ヒ', r: 'hi', origin: '比 / 比', strokes: '平1·片2', mnemonic: '「ひ」像一張咧開「嘻（hi）嘻笑」的大嘴巴；片假名「ヒ」就是「匕首」的「匕」。', ex: 'ひと', exMean: '人' },
+            { id: 'fu', row: 5, col: 2, h: 'ふ', k: 'フ', r: 'fu', origin: '不 / 不', strokes: '平4·片1', mnemonic: '「ふ」長得超像「富士山（Fujisan）」！片假名「フ」像富士山右側的斜坡線條，唸 fu。', ex: 'ふゆ', exMean: '冬天' },
+            { id: 'he', row: 5, col: 3, h: 'へ', k: 'ヘ', r: 'he', origin: '部 / 部', strokes: '平1·片1', mnemonic: '五十音最佛心！平假名「へ」跟片假名「ヘ」長得一模一樣，就像一座小山丘，嘿（he）咻爬過去！', ex: 'へや', exMean: '房間' },
+            { id: 'ho', row: 5, col: 4, h: 'ほ', k: 'ホ', r: 'ho', origin: '保 / 保', strokes: '平4·片4', mnemonic: '「ほ」跟「は」很像但頭上多一橫（戴帽子）；片假名「ホ」像「木」字，聖誕老公公 Ho Ho Ho！', ex: 'ほし', exMean: '星星' },
+
+            // 6: ま行
+            { id: 'ma', row: 6, col: 0, h: 'ま', k: 'マ', r: 'ma', origin: '末 / 末', strokes: '平3·片2', mnemonic: '「ま」有兩橫加上一豎捲圈，像「媽（ma）媽」抱著小孩；片假名「マ」像媽媽側臉的輪廓。', ex: 'まど', exMean: '窗戶' },
+            { id: 'mi', row: 6, col: 1, h: 'み', k: 'ミ', r: 'mi', origin: '美 / 三', strokes: '平2·片3', mnemonic: '「み」像手寫的數字「21」，21歲的「咪（mi）咪」；片假名「ミ」就是斜寫的「三」條貓鬍鬚！', ex: 'みず', exMean: '水' },
+            { id: 'mu', row: 6, col: 2, h: 'む', k: 'ム', r: 'mu', origin: '武 / 牟', strokes: '平3·片2', mnemonic: '「む」長得像一頭乳牛，發出「哞～（mu）」的叫聲；片假名「ム」是「牟」的上半部。', ex: 'むし', exMean: '蟲子' },
+            { id: 'me', row: 6, col: 3, h: 'め', k: 'メ', r: 'me', origin: '女 / 女', strokes: '平2·片2', mnemonic: '「め」來自「女」，跟「ぬ」很像但尾巴乾淨俐落不打結；片假名「メ」是一個大叉叉（✕），唸 me！', ex: 'めがね', exMean: '眼鏡' },
+            { id: 'mo', row: 6, col: 4, h: 'も', k: 'モ', r: 'mo', origin: '毛 / 毛', strokes: '平3·片3', mnemonic: '兩者都來自中文的「毛」！平假名「も」先彎鉤再兩橫，片假名「モ」兩橫再彎鉤，毛茸茸唸 mo！', ex: 'もり', exMean: '森林' },
+
+            // 7: や行
+            { id: 'ya', row: 7, col: 0, h: 'や', k: 'ヤ', r: 'ya', origin: '也 / 也', strokes: '平3·片2', mnemonic: '兩者都來自「也」！「や」像一隻犛牛（Yak）的頭與角，片假名「ヤ」是簡化版，開心地喊「Ya！」', ex: 'やま', exMean: '山' },
+            { id: 'yu', row: 7, col: 2, h: 'ゆ', k: 'ユ', r: 'yu', origin: '由 / 由', strokes: '平2·片2', mnemonic: '「ゆ」長得像一條游來游去的「魚（日語魚唸 uo/sakana，諧音 yu）」；片假名「ユ」像潛水艇潜望鏡。', ex: 'ゆき', exMean: '雪' },
+            { id: 'yo', row: 7, col: 4, h: 'よ', k: 'ヨ', r: 'yo', origin: '與 / 與', strokes: '平2·片3', mnemonic: '「よ」像溜溜球（Yo-yo）掛在手指上；片假名「ヨ」像倒過來的「E」，打招呼說「Yo！」', ex: 'よる', exMean: '夜晚' },
+
+            // 8: ら行
+            { id: 'ra', row: 8, col: 0, h: 'ら', k: 'ラ', r: 'ra', origin: '良 / 良', strokes: '平2·片2', mnemonic: '「ら」像一隻長耳朵「兔（Rabbit）」蹲著；片假名「ラ」像馬桶蓋掀起來（拉 ra 肚子啦）！', ex: 'らいねん', exMean: '明年' },
+            { id: 'ri', row: 8, col: 1, h: 'り', k: 'リ', r: 'ri', origin: '利 / 利', strokes: '平2·片2', mnemonic: '兩者都來自「利」的立刀旁（刂）！平假名「り」較圓潤，片假名「リ」較剛直，都唸 ri。', ex: 'りんご', exMean: '蘋果' },
+            { id: 'ru', row: 8, col: 2, h: 'る', k: 'ル', r: 'ru', origin: '留 / 流', strokes: '平1·片2', mnemonic: '「る」像「ろ」的尾巴多捲了一個圈（抱著紅寶石 Ruby）；片假名「ル」像中文的「儿」字。', ex: 'るす', exMean: '不在家' },
+            { id: 're', row: 8, col: 3, h: 'れ', k: 'レ', r: 're', origin: '礼 / 礼', strokes: '平2·片1', mnemonic: '「れ」右邊往外踢出去，像在跑步衝刺（Race re）；片假名「レ」像一個打勾（✓），唸 re！', ex: 'れきし', exMean: '歷史' },
+            { id: 'ro', row: 8, col: 4, h: 'ろ', k: 'ロ', r: 'ro', origin: '呂 / 呂', strokes: '平1·片3', mnemonic: '「ろ」跟「る」長很像但尾巴空空的；片假名「ロ」就是中文的「口」，機器人（Robot）的嘴巴！', ex: 'ろく', exMean: '六' },
+
+            // 9: わ行·ん
+            { id: 'wa', row: 9, col: 0, h: 'わ', k: 'ワ', r: 'wa', origin: '和 / 和', strokes: '平2·片2', mnemonic: '「わ」右邊圓圓的像大肚子青蛙「哇（wa）哇叫」；片假名「ワ」像挖掘機的鏟斗，挖（wa）土！', ex: 'わたし', exMean: '我' },
+            { id: 'wo', row: 9, col: 4, h: 'を', k: 'ヲ', r: 'wo', origin: '遠 / 乎', strokes: '平3·片3', mnemonic: '「を」像一個人跨過欄杆喊「喔（o）～！」；現代日語幾乎只用平假名「を」當文法助詞。', ex: 'ほんをよむ', exMean: '看書（助詞）' },
+            { id: 'n', row: 10, col: 0, h: 'ん', k: 'ン', r: 'n', origin: '无 / 尔', strokes: '平1·片2', mnemonic: '「ん」長得超像英文字母小寫的「n」！片假名「ン」則是兩畫由下往上挑，閉嘴發鼻音「嗯（n）」。', ex: 'にほん', exMean: '日本' }
+        ];
+
+        // 濁音與半濁音 25 字資料
+        const DAKUON_DATA = [
+            // が行 (G)
+            { id: 'ga', row: 0, col: 0, h: 'が', k: 'ガ', r: 'ga', base: 'か (ka) + ゛', mnemonic: 'か行加上兩點（濁點）變成 G 音，唸作 ga（嘎）。', ex: 'がっこう', exMean: '學校' },
+            { id: 'gi', row: 0, col: 1, h: 'ぎ', k: 'ギ', r: 'gi', base: 'き (ki) + ゛', mnemonic: 'き加上濁點變成 gi（吉他 Guitar 的 gi）。', ex: 'ぎんこう', exMean: '銀行' },
+            { id: 'gu', row: 0, col: 2, h: 'ぐ', k: 'グ', r: 'gu', base: 'く (ku) + ゛', mnemonic: 'く加上濁點變成 gu（咕咕叫的 gu）。', ex: 'ぐあい', exMean: '身體狀況' },
+            { id: 'ge', row: 0, col: 3, h: 'げ', k: 'ゲ', r: 'ge', base: 'け (ke) + ゛', mnemonic: 'け加上濁點變成 ge（遊戲 Game 的 ge）。', ex: 'げんき', exMean: '精神飽滿' },
+            { id: 'go', row: 0, col: 4, h: 'ご', k: 'ゴ', r: 'go', base: 'こ (ko) + ゛', mnemonic: 'こ加上濁點變成 go（出發 Go 的 go）。', ex: 'ごはん', exMean: '白飯 / 餐點' },
+            // ざ行 (Z / J)
+            { id: 'za', row: 1, col: 0, h: 'ざ', k: 'ザ', r: 'za', base: 'さ (sa) + ゛', mnemonic: 'さ加上濁點變成 za（雜誌 Zasshi 的 za）。', ex: 'ざっし', exMean: '雜誌' },
+            { id: 'ji', row: 1, col: 1, h: 'じ', k: 'ジ', r: 'ji', base: 'し (shi) + ゛', mnemonic: 'し加上濁點唸作 ji（時間 Jikan 的 ji）。', ex: 'じかん', exMean: '時間' },
+            { id: 'zu', row: 1, col: 2, h: 'ず', k: 'ズ', r: 'zu', base: 'す (su) + ゛', mnemonic: 'す加上濁點唸作 zu（類似「自」帶點 u 音）。', ex: 'ちず', exMean: '地圖' },
+            { id: 'ze', row: 1, col: 3, h: 'ぜ', k: 'ゼ', r: 'ze', base: 'せ (se) + ゛', mnemonic: 'せ加上濁點變成 ze（全部 Zenbu 的 ze）。', ex: 'ぜんぶ', exMean: '全部' },
+            { id: 'zo', row: 1, col: 4, h: 'ぞ', k: 'ゾ', r: 'zo', base: 'そ (so) + ゛', mnemonic: 'そ加上濁點變成 zo（大象 Zou 的 zo）。', ex: 'ぞう', exMean: '大象' },
+            // だ行 (D)
+            { id: 'da', row: 2, col: 0, h: 'だ', k: 'ダ', r: 'da', base: 'た (ta) + ゛', mnemonic: 'た加上濁點變成 da（大學 Daigaku 的 da）。', ex: 'だいがく', exMean: '大學' },
+            { id: 'di', row: 2, col: 1, h: 'ぢ', k: 'ヂ', r: 'ji (di)', base: 'ち (chi) + ゛', mnemonic: '現代日語發音與「じ (ji)」完全相同，較少使用。', ex: 'はなぢ', exMean: '流鼻血' },
+            { id: 'du', row: 2, col: 2, h: 'づ', k: 'ヅ', r: 'zu (du)', base: 'つ (tsu) + ゛', mnemonic: '現代日語發音與「ず (zu)」完全相同。', ex: 'つづく', exMean: '繼續' },
+            { id: 'de', row: 2, col: 3, h: 'で', k: 'デ', r: 'de', base: 'て (te) + ゛', mnemonic: 'て加上濁點變成 de（電車 Densha 的 de）。', ex: 'でんしゃ', exMean: '電車' },
+            { id: 'do', row: 2, col: 4, h: 'ど', k: 'ド', r: 'do', base: 'と (to) + ゛', mnemonic: 'と加上濁點變成 do（門 Door 的 do）。', ex: 'ドア', exMean: '門' },
+            // ば行 (B)
+            { id: 'ba', row: 3, col: 0, h: 'ば', k: 'バ', r: 'ba', base: 'は (ha) + ゛', mnemonic: 'は加上兩點濁點變成 B 音，唸作 ba（巴士 Bus 的 ba）。', ex: 'ばしょ', exMean: '場所 / 地點' },
+            { id: 'bi', row: 3, col: 1, h: 'び', k: 'ビ', r: 'bi', base: 'ひ (hi) + ゛', mnemonic: 'ひ加上濁點變成 bi（啤酒 Beer 的 bi）。', ex: 'ビール', exMean: '啤酒' },
+            { id: 'bu', row: 3, col: 2, h: 'ぶ', k: 'ブ', r: 'bu', base: 'ふ (fu) + ゛', mnemonic: 'ふ加上濁點變成 bu（豬肉 Butaniku 的 bu）。', ex: 'ぶたにく', exMean: '豬肉' },
+            { id: 'be', row: 3, col: 3, h: 'べ', k: 'ベ', r: 'be', base: 'へ (he) + ゛', mnemonic: 'へ加上濁點變成 be（便當 Bentou 的 be）。', ex: 'べんとう', exMean: '便當' },
+            { id: 'bo', row: 3, col: 4, h: 'ぼ', k: 'ボ', r: 'bo', base: 'ほ (ho) + ゛', mnemonic: 'ほ加上濁點變成 bo（帽子 Boushi 的 bo）。', ex: 'ぼうし', exMean: '帽子' },
+            // ぱ行 (P - 半濁音)
+            { id: 'pa', row: 4, col: 0, h: 'ぱ', k: 'パ', r: 'pa', base: 'は (ha) + ゜', mnemonic: 'は加上右上角小圈圈（半濁點）變成爆破音 P，唸 pa（麵包 Pan）！', ex: 'パン', exMean: '麵包' },
+            { id: 'pi', row: 4, col: 1, h: 'ぴ', k: 'ピ', r: 'pi', base: 'ひ (hi) + ゜', mnemonic: 'ひ加上小圈圈變成 pi（鋼琴 Piano 的 pi）。', ex: 'ピアノ', exMean: '鋼琴' },
+            { id: 'pu', row: 4, col: 2, h: 'ぷ', k: 'プ', r: 'pu', base: 'ふ (fu) + ゜', mnemonic: 'ふ加上小圈圈變成 pu（泳池 Pool 的 pu）。', ex: 'プール', exMean: '游泳池' },
+            { id: 'pe', row: 4, col: 3, h: 'ぺ', k: 'ペ', r: 'pe', base: 'へ (he) + ゜', mnemonic: 'へ加上小圈圈變成 pe（筆 Pen 的 pe）。', ex: 'ペン', exMean: '原子筆' },
+            { id: 'po', row: 4, col: 4, h: 'ぽ', k: 'ポ', r: 'po', base: 'ほ (ho) + ゜', mnemonic: 'ほ加上小圈圈變成 po（口袋 Pocket 的 po）。', ex: 'ポケット', exMean: '口袋' }
+        ];
+
+        // 拗音 33 字資料 (い段假名 + 小寫 ゃ/ゅ/ょ)
+        const YOUON_DATA = [
+            { id: 'kya', row: 0, col: 0, h: 'きゃ', k: 'キャ', r: 'kya', mnemonic: 'き + 小寫ゃ，快速連讀成 kya（類似「恰」的音）。', ex: 'きゃく', exMean: '客人' },
+            { id: 'kyu', row: 0, col: 1, h: 'きゅ', k: 'キュ', r: 'kyu', mnemonic: 'き + 小寫ゅ，快速連讀成 kyu（英文 Q 的發音）。', ex: 'きゅうり', exMean: '小黃瓜' },
+            { id: 'kyo', row: 0, col: 2, h: 'きょ', k: 'キョ', r: 'kyo', mnemonic: 'き + 小寫ょ，快速連讀成 kyo（京都 Kyouto）。', ex: 'きょうと', exMean: '京都' },
+
+            { id: 'sha', row: 1, col: 0, h: 'しゃ', k: 'シャ', r: 'sha', mnemonic: 'し + 小寫ゃ，連讀成 sha（寫真 Shashin）。', ex: 'しゃしん', exMean: '照片' },
+            { id: 'shu', row: 1, col: 1, h: 'しゅ', k: 'シュ', r: 'shu', mnemonic: 'し + 小寫ゅ，連讀成 shu（趣味 Shumi）。', ex: 'しゅみ', exMean: '興趣' },
+            { id: 'sho', row: 1, col: 2, h: 'しょ', k: 'ショ', r: 'sho', mnemonic: 'し + 小寫ょ，連讀成 sho（醬油 Shouyu）。', ex: 'しょうゆ', exMean: '醬油' },
+
+            { id: 'cha', row: 2, col: 0, h: 'ちゃ', k: 'チャ', r: 'cha', mnemonic: 'ち + 小寫ゃ，連讀成 cha（茶 Ocha）。', ex: 'おちゃ', exMean: '茶' },
+            { id: 'chu', row: 2, col: 1, h: 'ちゅ', k: 'チュ', r: 'chu', mnemonic: 'ち + 小寫ゅ，連讀成 chu（中國 Chuugoku）。', ex: 'ちゅうごく', exMean: '中國' },
+            { id: 'cho', row: 2, col: 2, h: 'ちょ', k: 'チョ', r: 'cho', mnemonic: 'ち + 小寫ょ，連讀成 cho（一點點 Chotto）。', ex: 'ちょっと', exMean: '稍微 / 一下' },
+
+            { id: 'nya', row: 3, col: 0, h: 'にゃ', k: 'ニャ', r: 'nya', mnemonic: 'に + 小寫ゃ，連讀成 nya（貓叫聲「喵～」）。', ex: 'にゃんこ', exMean: '貓咪' },
+            { id: 'nyu', row: 3, col: 1, h: 'にゅ', k: 'ニュ', r: 'nyu', mnemonic: 'に + 小寫ゅ，連讀成 nyu（牛奶 Gyuunyuu）。', ex: 'ぎゅうにゅう', exMean: '牛奶' },
+            { id: 'nyo', row: 3, col: 2, h: 'にょ', k: 'ニョ', r: 'nyo', mnemonic: 'に + 小寫ょ，連讀成 nyo。', ex: 'にょうぼう', exMean: '妻子' },
+
+            { id: 'hya', row: 4, col: 0, h: 'ひゃ', k: 'ヒャ', r: 'hya', mnemonic: 'ひ + 小寫ゃ，連讀成 hya（一百 Hyaku）。', ex: 'ひゃく', exMean: '一百' },
+            { id: 'hyu', row: 4, col: 1, h: 'ひゅ', k: 'ヒュ', r: 'hyu', mnemonic: 'ひ + 小寫ゅ，連讀成 hyu。', ex: 'ヒューズ', exMean: '保險絲' },
+            { id: 'hyo', row: 4, col: 2, h: 'ひょ', k: 'ヒョ', r: 'hyo', mnemonic: 'ひ + 小寫ょ，連讀成 hyo（豹 Hyou）。', ex: 'ひょう', exMean: '豹 / 表格' },
+
+            { id: 'mya', row: 5, col: 0, h: 'みゃ', k: 'ミャ', r: 'mya', mnemonic: 'み + 小寫ゃ，連讀成 mya（脈搏 Myaku）。', ex: 'みゃく', exMean: '脈搏' },
+            { id: 'myu', row: 5, col: 1, h: 'みゅ', k: 'ミュ', r: 'myu', mnemonic: 'み + 小寫ゅ，連讀成 myu（音樂 Music）。', ex: 'ミュージック', exMean: '音樂' },
+            { id: 'myo', row: 5, col: 2, h: 'みょ', k: 'ミョ', r: 'myo', mnemonic: 'み + 小寫ょ，連讀成 myo（明天 Myounichi）。', ex: 'みょうじ', exMean: '姓氏' },
+
+            { id: 'rya', row: 6, col: 0, h: 'りゃ', k: 'リャ', r: 'rya', mnemonic: 'り + 小寫ゃ，連讀成 rya（省略 Ryaku）。', ex: 'りゃくご', exMean: '簡稱 / 略語' },
+            { id: 'ryu', row: 6, col: 1, h: 'りゅ', k: 'リュ', r: 'ryu', mnemonic: 'り + 小寫ゅ，連讀成 ryu（留學 Ryuugaku）。', ex: 'りゅうがく', exMean: '留學' },
+            { id: 'ryo', row: 6, col: 2, h: 'りょ', k: 'リョ', r: 'ryo', mnemonic: 'り + 小寫ょ，連讀成 ryo（旅行 Ryokou）。', ex: 'りょこう', exMean: '旅行' },
+
+            { id: 'gya', row: 7, col: 0, h: 'ぎゃ', k: 'ギャ', r: 'gya', mnemonic: 'ぎ + 小寫ゃ，連讀成 gya（逆轉 Gyakuten）。', ex: 'ぎゃく', exMean: '相反' },
+            { id: 'gyu', row: 7, col: 1, h: 'ぎゅ', k: 'ギュ', r: 'gyu', mnemonic: 'ぎ + 小寫ゅ，連讀成 gyu（牛肉 Gyuuniku）。', ex: 'ぎゅうにく', exMean: '牛肉' },
+            { id: 'gyo', row: 7, col: 2, h: 'ぎょ', k: 'ギョ', r: 'gyo', mnemonic: 'ぎ + 小寫ょ，連讀成 gyo（餃子 Gyouza）。', ex: 'ぎょうざ', exMean: '餃子' },
+
+            { id: 'ja', row: 8, col: 0, h: 'じゃ', k: 'ジャ', r: 'ja', mnemonic: 'じ + 小寫ゃ，連讀成 ja（那麼 Jaa）。', ex: 'じゃあね', exMean: '再見囉' },
+            { id: 'ju', row: 8, col: 1, h: 'じゅ', k: 'ジュ', r: 'ju', mnemonic: 'じ + 小寫ゅ，連讀成 ju（果汁 Juice）。', ex: 'ジュース', exMean: '果汁' },
+            { id: 'jo', row: 8, col: 2, h: 'じょ', k: 'ジョ', r: 'jo', mnemonic: 'じ + 小寫ょ，連讀成 jo（上手 Jouzu 擅長）。', ex: 'じょうず', exMean: '擅長 / 厲害' },
+
+            { id: 'bya', row: 9, col: 0, h: 'びゃ', k: 'ビャ', r: 'bya', mnemonic: 'び + 小寫ゃ，連讀成 bya（三百 Sanbyaku）。', ex: 'さんびゃく', exMean: '三百' },
+            { id: 'byu', row: 9, col: 1, h: 'びゅ', k: 'ビュ', r: 'byu', mnemonic: 'び + 小寫ゅ，連讀成 byu。', ex: 'インタビュー', exMean: '採訪' },
+            { id: 'byo', row: 9, col: 2, h: 'びょ', k: 'ビョ', r: 'byo', mnemonic: 'び + 小寫ょ，連讀成 byo（醫院 Byouin）。', ex: 'びょういん', exMean: '醫院' },
+
+            { id: 'pya', row: 10, col: 0, h: 'ぴゃ', k: 'ピャ', r: 'pya', mnemonic: 'ぴ + 小寫ゃ，連讀成 pya（六百 Roppyaku）。', ex: 'ろっぴゃく', exMean: '六百' },
+            { id: 'pyu', row: 10, col: 1, h: 'ぴゅ', k: 'ピュ', r: 'pyu', mnemonic: 'ぴ + 小寫ゅ，連讀成 pyu（純潔 Pure）。', ex: 'ピュア', exMean: '純粹' },
+            { id: 'pyo', row: 10, col: 2, h: 'ぴょ', k: 'ピョ', r: 'pyo', mnemonic: 'ぴ + 小寫ょ，連讀成 pyo（發表 Happyou）。', ex: 'はっぴょう', exMean: '發表' }
+        ];
+
+        // 易混淆雙胞胎假名特訓資料
+        const CONFUSING_GROUPS = [
+            {
+                title: '片假名魔王組 1：シ (shi) vs ツ (tsu)',
+                tag: '片假名 · 筆順方向決定一切',
+                tip: '觀察左邊兩點與第三筆的方向！「シ (shi)」像三滴水，第三筆是由「下往上」挑；「ツ (tsu)」像笑臉，第三筆是由「上往下」撇！',
+                items: [
+                    { char: 'シ', r: 'shi', script: '片假名', hint: '兩點偏垂直排列，長筆「由下往上」挑（像平假名 し 的方向）' },
+                    { char: 'ツ', r: 'tsu', script: '片假名', hint: '兩點偏水平並排，長筆「由上往下」撇（像平假名 つ 的方向）' }
+                ]
+            },
+            {
+                title: '片假名魔王組 2：ソ (so) vs ン (n)',
+                tag: '片假名 · 與上面兩字原理相同',
+                tip: '「ソ (so)」像曾字頭，長筆「由上往下」撇；「ン (n)」長筆「由下往上」挑，跟平假名「ん」的收尾方向一致！',
+                items: [
+                    { char: 'ソ', r: 'so', script: '片假名', hint: '第一點較直，長筆「由上往下」撇（對齊上方）' },
+                    { char: 'ン', r: 'n', script: '片假名', hint: '第一點較平，長筆「由下往上」挑（對齊左側）' }
+                ]
+            },
+            {
+                title: '平假名捲尾組：ぬ (nu) vs め (me)',
+                tag: '平假名 · 有沒有小圈圈',
+                tip: '兩者左半邊一模一樣！關鍵看尾巴：「ぬ (nu)」尾巴多打了一個「小圈圈」（像筷子捲麵條 Noodle）；「め (me)」尾巴直接滑出去不打圈！',
+                items: [
+                    { char: 'ぬ', r: 'nu', script: '平假名', hint: '尾巴有「打結小圈圈」（Noodle 捲麵條）' },
+                    { char: 'め', r: 'me', script: '平假名', hint: '尾巴「乾淨俐落不打圈」（像女字草寫）' }
+                ]
+            },
+            {
+                title: '平假名三兄弟：わ (wa) vs ね (ne) vs れ (re)',
+                tag: '平假名 · 左邊都是直線，看右邊尾巴',
+                tip: '左邊都先寫一豎！「わ (wa)」右邊圓圓大肚子（青蛙）；「ね (ne)」尾巴往內打圈（貓咪蜷縮 Neko）；「れ (re)」尾巴往外踢一腳（衝刺 Race）！',
+                items: [
+                    { char: 'わ', r: 'wa', script: '平假名', hint: '右邊圓弧往內收，無打圈（青蛙大肚子）' },
+                    { char: 'ね', r: 'ne', script: '平假名', hint: '右邊尾巴往內打一個「小圈圈」（貓咪 Neko）' },
+                    { char: 'れ', r: 're', script: '平假名', hint: '右邊尾巴「往外勾踢出去」（衝刺 Race）' }
+                ]
+            },
+            {
+                title: '片假名撇畫組：ク (ku) vs ケ (ke) vs タ (ta)',
+                tag: '片假名 · 橫線與點的位置',
+                tip: '「ク (ku)」沒有中間的橫線（像久字缺捺）；「ケ (ke)」有長橫線像竹子一半；「タ (ta)」中間有一點，就是中文的「夕陽」的「夕」！',
+                items: [
+                    { char: 'ク', r: 'ku', script: '片假名', hint: '只有一撇加橫撇，中間「空空的」（像哭臉）' },
+                    { char: 'ケ', r: 'ke', script: '片假名', hint: '一撇加上長橫與一豎（像「竹」的一半）' },
+                    { char: 'タ', r: 'ta', script: '片假名', hint: '就是中文的「夕」字，中間有「一點」' }
+                ]
+            },
+            {
+                title: '平假名雙橫組：は (ha) vs ほ (ho) vs ま (ma)',
+                tag: '平假名 · 左邊一豎與橫線數量',
+                tip: '「は (ha)」左邊有直豎，右邊「一橫」；「ほ (ho)」左邊有直豎，右邊「兩橫」（注意直豎沒穿出頭）；「ま (ma)」沒有左直豎，直接「兩橫」貫穿！',
+                items: [
+                    { char: 'は', r: 'ha', script: '平假名', hint: '左直豎 ＋ 右邊「一橫」打圈' },
+                    { char: 'ほ', r: 'ho', script: '平假名', hint: '左直豎 ＋ 右邊「兩橫」打圈（戴帽子）' },
+                    { char: 'ま', r: 'ma', script: '平假名', hint: '無左直豎，直接「兩橫」貫穿打圈' }
+                ]
+            }
+        ];
+
+        // ----------------------------------------------------------------
+        // 2. 應用程式狀態與 LocalStorage 管理
+        // ----------------------------------------------------------------
+        let appState = {
+            currentTab: 'learn',
+            currentRow: 0,
+            chartCategory: 'seion',
+            chartDisplay: 'both',
+            speechRate: 1.0, // 1.0 或 0.65
+            masteredIds: [], // 儲存已熟練的清音 id (e.g. ['a', 'i', 'ka'])
+            quizStats: {
+                totalAnswered: 0,
+                totalCorrect: 0
+            },
+            modalItem: null
+        };
+
+        // 載入 LocalStorage
+        function loadProgress() {
+            try {
+                const saved = localStorage.getItem('gojuon_master_progress_v1');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState.masteredIds = parsed.masteredIds || [];
+                    appState.quizStats = parsed.quizStats || { totalAnswered: 0, totalCorrect: 0 };
+                }
+            } catch (e) {
+                console.warn('無法讀取儲存進度', e);
+            }
+            updateProgressUI();
+        }
+
+        // 儲存 LocalStorage
+        function saveProgress() {
+            try {
+                localStorage.setItem('gojuon_master_progress_v1', JSON.stringify({
+                    masteredIds: appState.masteredIds,
+                    quizStats: appState.quizStats
+                }));
+            } catch (e) {
+                console.warn('無法儲存進度', e);
+            }
+            updateProgressUI();
+        }
+
+        function updateProgressUI() {
+            const count = appState.masteredIds.length;
+            const total = SEION_DATA.length; // 46
+            const pct = Math.round((count / total) * 100);
+            document.getElementById('masteryBar').style.width = `${pct}%`;
+            document.getElementById('masteryText').textContent = `${count}/${total}`;
+
+            // 更新測驗統計數字
+            document.getElementById('statTotalAnswered').textContent = appState.quizStats.totalAnswered;
+            const acc = appState.quizStats.totalAnswered > 0 
+                ? Math.round((appState.quizStats.totalCorrect / appState.quizStats.totalAnswered) * 100) 
+                : 0;
+            document.getElementById('statAccuracy').textContent = `${acc}%`;
+        }
+
+        function resetProgressData() {
+            appState.masteredIds = [];
+            appState.quizStats = { totalAnswered: 0, totalCorrect: 0 };
+            saveProgress();
+            renderLearnSection();
+            renderChartSection();
+        }
+
+        // ----------------------------------------------------------------
+        // 3. 原生語音發音系統 (Web Speech API + 備用 Web Audio 音效)
+        // ----------------------------------------------------------------
+        let jpVoice = null;
+        let audioCtx = null;
+
+        function initSpeechVoices() {
+            if (!('speechSynthesis' in window)) {
+                document.getElementById('voiceWarningBanner').classList.remove('hidden');
+                return;
+            }
+            const loadVoices = () => {
+                const voices = window.speechSynthesis.getVoices();
+                // 優先尋找 Google 日本語 或 Apple Kyoko/Otoya 等高品質 ja-JP 語音
+                jpVoice = voices.find(v => v.lang.includes('ja') && v.name.includes('Google')) 
+                       || voices.find(v => v.lang.includes('ja-JP')) 
+                       || voices.find(v => v.lang.includes('ja'));
+                
+                if (voices.length > 0 && !jpVoice) {
+                    document.getElementById('voiceWarningBanner').classList.remove('hidden');
+                }
+            };
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        // 播放溫和的和風木魚/風鈴提示音 (當作互動反饋或語音備援)
+        function playFeedbackTone(type = 'tap') {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                if (type === 'correct') {
+                    // 清脆雙音叮咚
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, now); // D5
+                    osc.frequency.setValueAtTime(880, now + 0.1); // A5
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    // 低沉柔和提示音
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(180, now + 0.25);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else {
+                    // 輕巧點擊音
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                    osc.start(now);
+                    osc.stop(now + 0.12);
+                }
+            } catch (e) {
+                // 忽略不支援 Web Audio 的環境
+            }
+        }
+
+        // 核心朗讀函式
+        function speakJapanese(text, onEndCallback = null) {
+            playFeedbackTone('tap');
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ja-JP';
+                if (jpVoice) utterance.voice = jpVoice;
+                utterance.rate = appState.speechRate;
+                utterance.pitch = 1.05;
+                if (onEndCallback) {
+                    utterance.onend = onEndCallback;
+                    utterance.onerror = onEndCallback;
+                }
+                window.speechSynthesis.speak(utterance);
+            } else if (onEndCallback) {
+                setTimeout(onEndCallback, 600);
+            }
+        }
+
+        function toggleSpeechRate() {
+            appState.speechRate = appState.speechRate === 1.0 ? 0.65 : 1.0;
+            const label = document.getElementById('speedLabel');
+            const icon = document.getElementById('speedIcon');
+            if (appState.speechRate === 1.0) {
+                label.textContent = '語速：正常 (1.0x)';
+                icon.className = 'fa-solid fa-gauge-high text-matcha';
+            } else {
+                label.textContent = '語速：慢速清晰 (0.65x)';
+                icon.className = 'fa-solid fa-turtle text-goldJp';
+            }
+            speakJapanese('あ');
+        }
+
+        // ----------------------------------------------------------------
+        // 4. 分頁導覽切換邏輯
+        // ----------------------------------------------------------------
+        function switchTab(tabName) {
+            appState.currentTab = tabName;
+            ['learn', 'chart', 'confusing', 'quiz'].forEach(t => {
+                const view = document.getElementById(`view-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabName) {
+                    view.classList.remove('hidden');
+                    btn.className = 'tab-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-matcha text-white shadow-sm';
+                } else {
+                    view.classList.add('hidden');
+                    btn.className = 'tab-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100 transition flex items-center justify-center gap-2';
+                }
+            });
+
+            if (tabName === 'chart') renderChartSection();
+            if (tabName === 'confusing') renderConfusingSection();
+        }
+
+        // ----------------------------------------------------------------
+        // 5. 分頁 1：階段式學習模式渲染
+        // ----------------------------------------------------------------
+        function renderLearnSection() {
+            // 1. 渲染 10 行選擇按鈕
+            const container = document.getElementById('rowSelectorContainer');
+            container.innerHTML = LESSON_INFO.map(lesson => {
+                const isSelected = lesson.id === appState.currentRow;
+                // 計算該行熟練進度
+                const rowKanas = SEION_DATA.filter(k => lesson.id === 9 ? (k.row === 9 || k.row === 10) : k.row === lesson.id);
+                const masteredInRow = rowKanas.filter(k => appState.masteredIds.includes(k.id)).length;
+                const isAllMastered = masteredInRow === rowKanas.length;
+
+                return `
+                    <button onclick="selectLessonRow(${lesson.id})" 
+                        class="relative p-2.5 rounded-xl border text-center transition flex flex-col items-center justify-center
+                        ${isSelected 
+                            ? 'bg-matcha text-white border-matcha shadow-sm font-bold' 
+                            : 'bg-washi hover:bg-stone-100 text-ink border-stone-200/80'}">
+                        <span class="font-jp text-sm sm:text-base">${lesson.rowName.replace('·ん', '')}</span>
+                        <span class="text-[10px] mt-0.5 ${isSelected ? 'text-white/80' : 'text-stone-400'}">${masteredInRow}/${rowKanas.length}</span>
+                        ${isAllMastered ? `<span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-goldJp text-white text-[9px] flex items-center justify-center shadow-xs"><i class="fa-solid fa-star"></i></span>` : ''}
+                    </button>
+                `;
+            }).join('');
+
+            // 2. 更新單元橫幅資訊
+            const lesson = LESSON_INFO[appState.currentRow];
+            const rowKanas = SEION_DATA.filter(k => lesson.id === 9 ? (k.row === 9 || k.row === 10) : k.row === lesson.id);
+            const masteredCount = rowKanas.filter(k => appState.masteredIds.includes(k.id)).length;
+
+            document.getElementById('lessonBadge').textContent = lesson.badge;
+            document.getElementById('lessonProgressBadge').textContent = `已熟練 ${masteredCount}/${rowKanas.length} 字`;
+            document.getElementById('lessonTitle').textContent = `${lesson.rowName}（${lesson.romajiRange}）`;
+            document.getElementById('lessonDesc').textContent = lesson.desc;
+
+            // 3. 渲染該行的假名卡片
+            const grid = document.getElementById('lessonCardsGrid');
+            grid.innerHTML = rowKanas.map(item => {
+                const isMastered = appState.masteredIds.includes(item.id);
+                return `
+                    <div class="kana-card bg-white rounded-2xl p-4 border ${isMastered ? 'border-matcha/50 bg-matchaLight/15' : 'border-stone-200/80'} shadow-xs flex flex-col justify-between">
+                        <div>
+                            <!-- 頂部：羅馬拼音與熟練勾選 -->
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-0.5 rounded-lg bg-sand font-mono font-bold text-sm text-ink">${item.r}</span>
+                                <button onclick="toggleMastery('${item.id}', event)" 
+                                    class="w-7 h-7 rounded-full flex items-center justify-center text-xs transition
+                                    ${isMastered ? 'bg-matcha text-white shadow-xs' : 'bg-stone-100 text-stone-400 hover:text-matcha'}"
+                                    title="${isMastered ? '已標記熟練（點擊取消）' : '標記為已熟練'}">
+                                    <i class="fa-solid fa-check"></i>
+                                </button>
+                            </div>
+
+                            <!-- 中央：平假名 & 片假名 雙字對照點擊發音 -->
+                            <div onclick="speakJapanese('${item.h}')" class="kana-grid-box rounded-xl border border-stone-200/80 py-4 px-2 flex items-center justify-around cursor-pointer hover:border-matcha group">
+                                <div class="text-center">
+                                    <div class="font-jp text-4xl sm:text-5xl font-bold text-ink group-hover:scale-105 transition-transform">${item.h}</div>
+                                    <div class="text-[10px] text-stone-400 mt-1">平假名</div>
+                                </div>
+                                <div class="h-10 w-px bg-stone-200"></div>
+                                <div class="text-center">
+                                    <div class="font-jp text-4xl sm:text-5xl font-bold text-indigoJp group-hover:scale-105 transition-transform">${item.k}</div>
+                                    <div class="text-[10px] text-stone-400 mt-1">片假名</div>
+                                </div>
+                            </div>
+
+                            <!-- 聯想記憶口訣摘要 -->
+                            <div class="mt-3 text-xs text-stone-600 leading-relaxed line-clamp-3">
+                                <span class="font-bold text-matcha">口訣：</span>${item.mnemonic}
+                            </div>
+                        </div>
+
+                        <!-- 底部操作按鈕列 -->
+                        <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+                            <button onclick="speakJapanese('${item.h}')" class="flex-1 py-1.5 rounded-lg bg-matchaLight hover:bg-matcha text-matcha hover:text-white font-bold text-xs transition flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-volume-high"></i> 發音
+                            </button>
+                            <button onclick="openKanaModal('${item.id}', 'seion')" class="flex-1 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs transition flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-book-open"></i> 詳情·筆順
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectLessonRow(rowId) {
+            appState.currentRow = rowId;
+            renderLearnSection();
+        }
+
+        function toggleMastery(id, event) {
+            if (event) event.stopPropagation();
+            const idx = appState.masteredIds.indexOf(id);
+            if (idx > -1) {
+                appState.masteredIds.splice(idx, 1);
+            } else {
+                appState.masteredIds.push(id);
+                playFeedbackTone('correct');
+            }
+            saveProgress();
+            renderLearnSection();
+            if (appState.currentTab === 'chart') renderChartSection();
+        }
+
+        // 連播本行發音
+        function playCurrentRowSequence() {
+            const rowKanas = SEION_DATA.filter(k => appState.currentRow === 9 ? (k.row === 9 || k.row === 10) : k.row === appState.currentRow);
+            let index = 0;
+            function playNext() {
+                if (index < rowKanas.length) {
+                    speakJapanese(rowKanas[index].h, () => {
+                        index++;
+                        setTimeout(playNext, 350);
+                    });
+                }
+            }
+            playNext();
+        }
+
+        function startRowQuiz() {
+            switchTab('quiz');
+            document.getElementById('quizRangeSelect').value = `row_${appState.currentRow}`;
+            startQuiz();
+        }
+
+        // ----------------------------------------------------------------
+        // 6. 分頁 2：完整五十音總覽表渲染
+        // ----------------------------------------------------------------
+        function setChartCategory(cat) {
+            appState.chartCategory = cat;
+            ['seion', 'dakuon', 'youon'].forEach(c => {
+                const btn = document.getElementById(`cat-${c}`);
+                btn.className = c === cat 
+                    ? 'chart-cat-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-ink shadow-sm transition'
+                    : 'chart-cat-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-stone-600 hover:text-ink transition';
+            });
+            renderChartSection();
+        }
+
+        function setChartDisplay(disp) {
+            appState.chartDisplay = disp;
+            ['both', 'hiragana', 'katakana'].forEach(d => {
+                const btn = document.getElementById(`disp-${d}`);
+                btn.className = d === disp
+                    ? 'chart-disp-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-matcha text-white shadow-sm transition'
+                    : 'chart-disp-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-ink transition';
+            });
+            renderChartSection();
+        }
+
+        function renderChartSection() {
+            const container = document.getElementById('chartGridContainer');
+            const disp = appState.chartDisplay;
+
+            if (appState.chartCategory === 'seion') {
+                // 5 欄 (あ段~お段) x 11 列 (あ行~わ行 + ん)
+                const colHeaders = ['あ段 (a)', 'い段 (i)', 'う段 (u)', 'え段 (e)', 'お段 (o)'];
+                const rowLabels = ['あ行', 'か行', 'さ行', 'た行', 'な行', 'は行', 'ま行', 'や行', 'ら行', 'わ行', '撥音'];
+
+                let html = `<div class="grid grid-cols-6 gap-1.5 sm:gap-2.5">`;
+                // 表頭
+                html += `<div class="p-2 text-center text-xs font-bold text-stone-400 flex items-center justify-center">行＼段</div>`;
+                colHeaders.forEach(h => {
+                    html += `<div class="p-2 text-center text-xs font-bold text-matcha bg-matchaLight/50 rounded-xl">${h}</div>`;
+                });
+
+                // 11 列內容
+                for (let r = 0; r <= 10; r++) {
+                    html += `<div class="p-2 text-center text-xs font-bold text-stone-500 bg-sand/70 rounded-xl flex items-center justify-center font-jp">${rowLabels[r]}</div>`;
+                    for (let c = 0; c < 5; c++) {
+                        const item = SEION_DATA.find(k => k.row === r && k.col === c);
+                        if (!item) {
+                            html += `<div class="rounded-xl bg-stone-50/60 border border-dashed border-stone-200/60"></div>`;
+                        } else {
+                            html += buildChartCellHTML(item, 'seion', disp);
+                        }
+                    }
+                }
+                html += `</div>`;
+                container.innerHTML = html;
+
+            } else if (appState.chartCategory === 'dakuon') {
+                const colHeaders = ['a 段', 'i 段', 'u 段', 'e 段', 'o 段'];
+                const rowLabels = ['が行 (G)', 'ざ行 (Z)', 'だ行 (D)', 'ば行 (B)', 'ぱ行 (P)'];
+
+                let html = `<div class="grid grid-cols-6 gap-1.5 sm:gap-2.5">`;
+                html += `<div class="p-2 text-center text-xs font-bold text-stone-400 flex items-center justify-center">行＼段</div>`;
+                colHeaders.forEach(h => {
+                    html += `<div class="p-2 text-center text-xs font-bold text-indigoJp bg-indigoJp/10 rounded-xl">${h}</div>`;
+                });
+
+                for (let r = 0; r < 5; r++) {
+                    html += `<div class="p-2 text-center text-xs font-bold text-stone-600 bg-sand/70 rounded-xl flex items-center justify-center">${rowLabels[r]}</div>`;
+                    for (let c = 0; c < 5; c++) {
+                        const item = DAKUON_DATA.find(k => k.row === r && k.col === c);
+                        html += buildChartCellHTML(item, 'dakuon', disp);
+                    }
+                }
+                html += `</div>`;
+                container.innerHTML = html;
+
+            } else if (appState.chartCategory === 'youon') {
+                const colHeaders = ['ゃ (ya)', 'ゅ (yu)', 'ょ (yo)'];
+                const rowLabels = ['きゃ行', 'しゃ行', 'ちゃ行', 'にゃ行', 'ひゃ行', 'みゃ行', 'りゃ行', 'ぎゃ行', 'じゃ行', 'びゃ行', 'ぴゃ行'];
+
+                let html = `<div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-3xl mx-auto">`;
+                html += `<div class="p-2 text-center text-xs font-bold text-stone-400 flex items-center justify-center">拗音組合</div>`;
+                colHeaders.forEach(h => {
+                    html += `<div class="p-2 text-center text-xs font-bold text-goldJp bg-goldJp/10 rounded-xl font-jp">${h}</div>`;
+                });
+
+                for (let r = 0; r < 11; r++) {
+                    html += `<div class="p-2 text-center text-xs font-bold text-stone-600 bg-sand/70 rounded-xl flex items-center justify-center font-jp">${rowLabels[r]}</div>`;
+                    for (let c = 0; c < 3; c++) {
+                        const item = YOUON_DATA.find(k => k.row === r && k.col === c);
+                        html += buildChartCellHTML(item, 'youon', disp);
+                    }
+                }
+                html += `</div>`;
+                container.innerHTML = html;
+            }
+        }
+
+        function buildChartCellHTML(item, category, disp) {
+            const isMastered = category === 'seion' && appState.masteredIds.includes(item.id);
+            let mainCharHTML = '';
+
+            if (disp === 'both') {
+                mainCharHTML = `
+                    <div class="flex items-baseline justify-center gap-1 sm:gap-1.5">
+                        <span class="font-jp text-xl sm:text-2xl font-bold text-ink">${item.h}</span>
+                        <span class="font-jp text-sm sm:text-base font-medium text-indigoJp">${item.k}</span>
+                    </div>
+                `;
+            } else if (disp === 'hiragana') {
+                mainCharHTML = `<div class="font-jp text-2xl sm:text-3xl font-bold text-ink">${item.h}</div>`;
+            } else {
+                mainCharHTML = `<div class="font-jp text-2xl sm:text-3xl font-bold text-indigoJp">${item.k}</div>`;
+            }
+
+            return `
+                <div onclick="speakJapanese('${item.h}')" 
+                    class="relative group p-2 sm:p-3 rounded-xl border ${isMastered ? 'border-matcha/50 bg-matchaLight/25' : 'border-stone-200/80 bg-washi/60 hover:bg-white'} hover:border-matcha hover:shadow-sm transition cursor-pointer flex flex-col items-center justify-center">
+                    ${isMastered ? `<span class="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-matcha"></span>` : ''}
+                    <button onclick="openKanaModal('${item.id}', '${category}', event)" 
+                        class="absolute top-1 right-1 w-6 h-6 rounded-lg text-stone-300 hover:text-matcha hover:bg-stone-100 flex items-center justify-center text-[11px] transition"
+                        title="查看字源與記憶口訣">
+                        <i class="fa-solid fa-book-open"></i>
+                    </button>
+                    ${mainCharHTML}
+                    <span class="text-[11px] font-mono font-medium text-stone-500 mt-0.5">${item.r}</span>
+                </div>
+            `;
+        }
+
+        // ----------------------------------------------------------------
+        // 7. 分頁 3：易混淆字形特訓渲染
+        // ----------------------------------------------------------------
+        function renderConfusingSection() {
+            const container = document.getElementById('confusingGroupsContainer');
+            container.innerHTML = CONFUSING_GROUPS.map(group => `
+                <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-xs flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-sakuraLight text-sakura text-[11px] font-bold">${group.tag}</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-ink">${group.title}</h3>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-2 bg-washi p-3 rounded-xl border border-stone-200/70 leading-relaxed">
+                            <i class="fa-solid fa-key text-goldJp mr-1"></i> ${group.tip}
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-${group.items.length} gap-3">
+                        ${group.items.map(it => `
+                            <div onclick="speakJapanese('${it.char}')" class="kana-grid-box p-3 rounded-xl border border-stone-200 hover:border-sakura cursor-pointer transition text-center group">
+                                <div class="font-jp text-4xl sm:text-5xl font-bold text-ink group-hover:scale-105 transition-transform">${it.char}</div>
+                                <div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sand font-mono text-xs font-bold text-ink">
+                                    <span>${it.r}</span>
+                                    <i class="fa-solid fa-volume-low text-matcha text-[10px]"></i>
+                                </div>
+                                <p class="text-[11px] text-stone-500 mt-2 leading-snug">${it.hint}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function startConfusingQuiz() {
+            switchTab('quiz');
+            selectQuizType('confusing_only');
+            startQuiz();
+        }
+
+        // ----------------------------------------------------------------
+        // 8. 詳細記憶卡 Modal 邏輯
+        // ----------------------------------------------------------------
+        function openKanaModal(id, category = 'seion', event = null) {
+            if (event) event.stopPropagation();
+            let pool = SEION_DATA;
+            if (category === 'dakuon') pool = DAKUON_DATA;
+            if (category === 'youon') pool = YOUON_DATA;
+
+            const item = pool.find(k => k.id === id);
+            if (!item) return;
+
+            appState.modalItem = { ...item, category };
+
+            // 填入資料
+            document.getElementById('modalHiragana').textContent = item.h;
+            document.getElementById('modalKatakana').textContent = item.k;
+            document.getElementById('modalRomaji').textContent = item.r;
+            document.getElementById('modalMnemonic').textContent = item.mnemonic;
+
+            if (category === 'seion') {
+                const lesson = LESSON_INFO[item.row === 10 ? 9 : item.row];
+                document.getElementById('modalRowBadge').textContent = `${lesson.rowName} · 清音`;
+                document.getElementById('modalOrigin').textContent = `字源：${item.origin}`;
+                document.getElementById('modalStrokeInfo').textContent = `筆畫數：${item.strokes}`;
+                document.getElementById('modalMasterBtn').classList.remove('hidden');
+                updateModalMasterBtn();
+            } else if (category === 'dakuon') {
+                document.getElementById('modalRowBadge').textContent = '濁音 / 半濁音';
+                document.getElementById('modalOrigin').textContent = `組成：${item.base}`;
+                document.getElementById('modalStrokeInfo').textContent = '右上角附加濁點/半濁點';
+                document.getElementById('modalMasterBtn').classList.add('hidden');
+            } else {
+                document.getElementById('modalRowBadge').textContent = '拗音組合';
+                document.getElementById('modalOrigin').textContent = 'い段假名 ＋ 小寫 ゃ/ゅ/ょ';
+                document.getElementById('modalStrokeInfo').textContent = '兩字合為一拍快速連讀';
+                document.getElementById('modalMasterBtn').classList.add('hidden');
+            }
+
+            if (item.ex) {
+                document.getElementById('modalExampleBox').classList.remove('hidden');
+                document.getElementById('modalExWord').textContent = item.ex;
+                document.getElementById('modalExMeaning').textContent = `（${item.exMean}）`;
+            } else {
+                document.getElementById('modalExampleBox').classList.add('hidden');
+            }
+
+            document.getElementById('kanaDetailModal').classList.remove('hidden');
+            triggerStrokeReplay();
+            speakJapanese(item.h);
+        }
+
+        function closeKanaModal() {
+            document.getElementById('kanaDetailModal').classList.add('hidden');
+        }
+
+        function playModalAudio() {
+            if (appState.modalItem) speakJapanese(appState.modalItem.h);
+        }
+
+        function playModalExampleAudio() {
+            if (appState.modalItem && appState.modalItem.ex) speakJapanese(appState.modalItem.ex);
+        }
+
+        function triggerStrokeReplay() {
+            const hEl = document.getElementById('modalHiragana');
+            const kEl = document.getElementById('modalKatakana');
+            hEl.classList.remove('animate-stroke');
+            kEl.classList.remove('animate-stroke');
+            void hEl.offsetWidth; // 觸發 reflow
+            hEl.classList.add('animate-stroke');
+            kEl.classList.add('animate-stroke');
+        }
+
+        function updateModalMasterBtn() {
+            if (!appState.modalItem || appState.modalItem.category !== 'seion') return;
+            const isMastered = appState.masteredIds.includes(appState.modalItem.id);
+            const btn = document.getElementById('modalMasterBtn');
+            if (isMastered) {
+                btn.className = 'px-3 py-1 rounded-full text-xs font-bold border border-matcha bg-matcha text-white transition flex items-center gap-1';
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>已熟練</span>';
+            } else {
+                btn.className = 'px-3 py-1 rounded-full text-xs font-bold border border-stone-300 bg-white text-stone-600 hover:border-matcha hover:text-matcha transition flex items-center gap-1';
+                btn.innerHTML = '<i class="fa-solid fa-plus"></i> <span>標記已熟練</span>';
+            }
+        }
+
+        function toggleCurrentModalMastery() {
+            if (!appState.modalItem || appState.modalItem.category !== 'seion') return;
+            toggleMastery(appState.modalItem.id);
+            updateModalMasterBtn();
+        }
+
+        // ----------------------------------------------------------------
+        // 9. 分頁 4：互動式測驗系統引擎
+        // ----------------------------------------------------------------
+        let quizState = {
+            type: 'read_romaji', // read_romaji, listen_kana, match_kana, confusing_only
+            questions: [],
+            currentIndex: 0,
+            score: 0,
+            correctCount: 0,
+            wrongList: [],
+            newlyMastered: 0,
+            answered: false
+        };
+
+        function selectQuizType(type) {
+            quizState.type = type;
+            document.querySelectorAll('.qtype-btn').forEach(btn => {
+                const isSelected = btn.id === `qtype-${type}`;
+                const icon = btn.querySelector('.check-icon');
+                if (isSelected) {
+                    btn.className = 'qtype-btn p-3.5 rounded-xl border-2 border-matcha bg-matchaLight/50 text-left transition';
+                    icon.classList.remove('hidden');
+                } else {
+                    btn.className = 'qtype-btn p-3.5 rounded-xl border-2 border-stone-200 hover:border-stone-300 text-left transition';
+                    icon.classList.add('hidden');
+                }
+            });
+
+            // 若選擇易混淆專攻，隱藏範圍選單
+            const scopeSec = document.getElementById('quizScopeSection');
+            if (type === 'confusing_only') {
+                scopeSec.classList.add('opacity-40', 'pointer-events-none');
+            } else {
+                scopeSec.classList.remove('opacity-40', 'pointer-events-none');
+            }
+        }
+
+        function getQuizPool() {
+            const range = document.getElementById('quizRangeSelect').value;
+            if (range === 'all_seion') return [...SEION_DATA];
+            if (range === 'dakuon') return [...DAKUON_DATA];
+            if (range === 'youon') return [...YOUON_DATA];
+            if (range.startsWith('row_')) {
+                const r = parseInt(range.split('_')[1], 10);
+                return SEION_DATA.filter(k => r === 9 ? (k.row === 9 || k.row === 10) : k.row === r);
+            }
+            return [...SEION_DATA];
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startQuiz() {
+            const qType = quizState.type;
+            const scriptMode = document.getElementById('quizScriptSelect').value;
+            const questions = [];
+            const totalQ = 10;
+
+            if (qType === 'confusing_only') {
+                // 從易混淆群組生成 10 題
+                for (let i = 0; i < totalQ; i++) {
+                    const group = CONFUSING_GROUPS[i % CONFUSING_GROUPS.length];
+                    const target = group.items[Math.floor(Math.random() * group.items.length)];
+                    // 湊足 4 個選項（優先拿同群組的雙胞胎干擾項）
+                    let distractors = group.items.filter(it => it.char !== target.char).map(it => it.r);
+                    const extraPool = shuffleArray(SEION_DATA.map(s => s.r)).filter(r => r !== target.r && !distractors.includes(r));
+                    while (distractors.length < 3) {
+                        distractors.push(extraPool.pop());
+                    }
+                    const options = shuffleArray([target.r, ...distractors]);
+
+                    questions.push({
+                        type: 'confusing_only',
+                        promptText: `請辨識此「${target.script}」的正確發音`,
+                        displayChar: target.char,
+                        speakText: target.char,
+                        correctAnswer: target.r,
+                        options: options,
+                        explanation: `「${target.char}」唸作 ${target.r}。${target.hint}`
+                    });
+                }
+            } else {
+                let pool = getQuizPool();
+                // 若單行只有 3~5 字，從全清音補足干擾項池
+                const distractorPool = pool.length >= 6 ? pool : SEION_DATA;
+
+                for (let i = 0; i < totalQ; i++) {
+                    const target = pool[i % pool.length];
+                    // 決定本題用平假名還是片假名
+                    const useHiragana = scriptMode === 'hiragana' ? true : (scriptMode === 'katakana' ? false : Math.random() > 0.5);
+                    const targetChar = useHiragana ? target.h : target.k;
+                    const oppositeChar = useHiragana ? target.k : target.h;
+
+                    // 挑選 3 個不同的干擾項
+                    const others = shuffleArray(distractorPool.filter(k => k.id !== target.id)).slice(0, 3);
+
+                    if (qType === 'read_romaji') {
+                        questions.push({
+                            type: 'read_romaji',
+                            promptText: `請選出此${useHiragana ? '平假名' : '片假名'}的羅馬拼音`,
+                            displayChar: targetChar,
+                            speakText: target.h,
+                            correctAnswer: target.r,
+                            options: shuffleArray([target.r, ...others.map(o => o.r)]),
+                            explanation: `${target.h} / ${target.k} 的發音為「${target.r}」。${target.mnemonic || ''}`,
+                            kanaId: target.id
+                        });
+                    } else if (qType === 'listen_kana') {
+                        questions.push({
+                            type: 'listen_kana',
+                            promptText: `請仔細聆聽發音，選出正確的${useHiragana ? '平假名' : '片假名'}`,
+                            displayChar: '🔊',
+                            isAudioOnly: true,
+                            speakText: target.h,
+                            correctAnswer: targetChar,
+                            options: shuffleArray([targetChar, ...others.map(o => useHiragana ? o.h : o.k)]),
+                            explanation: `剛才播放的是「${target.r}」，寫作 ${target.h}（平）/ ${target.k}（片）。`,
+                            kanaId: target.id
+                        });
+                    } else if (qType === 'match_kana') {
+                        questions.push({
+                            type: 'match_kana',
+                            promptText: `請選出「${targetChar}」對應的${useHiragana ? '片假名' : '平假名'}`,
+                            displayChar: targetChar,
+                            speakText: target.h,
+                            correctAnswer: oppositeChar,
+                            options: shuffleArray([oppositeChar, ...others.map(o => useHiragana ? o.k : o.h)]),
+                            explanation: `平假名「${target.h}」與片假名「${target.k}」是一對，都唸作「${target.r}」。`,
+                            kanaId: target.id
+                        });
+                    }
+                }
+            }
+
+            quizState.questions = shuffleArray(questions);
+            quizState.currentIndex = 0;
+            quizState.score = 0;
+            quizState.correctCount = 0;
+            quizState.wrongList = [];
+            quizState.newlyMastered = 0;
+
+            document.getElementById('quizSetupPanel').classList.add('hidden');
+            document.getElementById('quizResultPanel').classList.add('hidden');
+            document.getElementById('quizActivePanel').classList.remove('hidden');
+
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = quizState.questions[quizState.currentIndex];
+            quizState.answered = false;
+
+            // 更新進度條
+            const pct = ((quizState.currentIndex + 1) / quizState.questions.length) * 100;
+            document.getElementById('quizProgressBar').style.width = `${pct}%`;
+            document.getElementById('quizCounterText').textContent = `${quizState.currentIndex + 1} / ${quizState.questions.length}`;
+            document.getElementById('quizPromptHint').textContent = q.promptText;
+
+            // 更新中央題目顯示
+            const displayBox = document.getElementById('quizQuestionDisplay');
+            if (q.isAudioOnly) {
+                displayBox.innerHTML = `
+                    <div class="flex flex-col items-center text-matcha">
+                        <i class="fa-solid fa-volume-high text-5xl mb-2 animate-bounce"></i>
+                        <span class="text-xs font-bold">點擊聆聽題目</span>
+                    </div>
+                `;
+            } else {
+                displayBox.innerHTML = `<span class="font-jp text-6xl sm:text-7xl font-bold text-ink">${q.displayChar}</span>`;
+            }
+
+            // 隱藏回饋框
+            document.getElementById('quizFeedbackBox').classList.add('hidden');
+
+            // 渲染 4 個選項
+            const optionsGrid = document.getElementById('quizOptionsGrid');
+            optionsGrid.innerHTML = q.options.map((opt, idx) => `
+                <button onclick="submitQuizAnswer('${opt}', this)" 
+                    class="quiz-opt-btn py-4 px-4 rounded-2xl border-2 border-stone-200 bg-washi/50 hover:bg-white hover:border-matcha text-xl sm:text-2xl font-bold font-jp text-ink transition shadow-2xs">
+                    ${opt}
+                </button>
+            `).join('');
+
+            // 自動播放一次語音（聽力題必播，其餘題型延遲一點播放增加沉浸感）
+            setTimeout(() => {
+                speakJapanese(q.speakText);
+            }, 250);
+        }
+
+        function replayQuizAudio() {
+            const q = quizState.questions[quizState.currentIndex];
+            if (q) speakJapanese(q.speakText);
+        }
+
+        function submitQuizAnswer(selected, btnEl) {
+            if (quizState.answered) return;
+            quizState.answered = true;
+
+            const q = quizState.questions[quizState.currentIndex];
+            const isCorrect = selected === q.correctAnswer;
+
+            // 鎖定所有按鈕並標示正誤顏色
+            document.querySelectorAll('.quiz-opt-btn').forEach(b => {
+                b.disabled = true;
+                const val = b.textContent.trim();
+                if (val === q.correctAnswer) {
+                    b.className = 'quiz-opt-btn py-4 px-4 rounded-2xl border-2 border-matcha bg-matcha text-white text-xl sm:text-2xl font-bold font-jp shadow-sm';
+                } else if (b === btnEl && !isCorrect) {
+                    b.className = 'quiz-opt-btn py-4 px-4 rounded-2xl border-2 border-sakura bg-sakura text-white text-xl sm:text-2xl font-bold font-jp shadow-sm';
+                } else {
+                    b.className = 'quiz-opt-btn py-4 px-4 rounded-2xl border-2 border-stone-100 bg-stone-50 text-stone-400 text-xl sm:text-2xl font-bold font-jp opacity-60';
+                }
+            });
+
+            // 更新統計數據
+            appState.quizStats.totalAnswered++;
+
+            const fbBox = document.getElementById('quizFeedbackBox');
+            const fbTitle = document.getElementById('quizFeedbackTitle');
+            const fbDetail = document.getElementById('quizFeedbackDetail');
+
+            if (isCorrect) {
+                playFeedbackTone('correct');
+                quizState.score += 10;
+                quizState.correctCount++;
+                appState.quizStats.totalCorrect++;
+
+                // 若為清音且尚未熟練，自動加入熟練名單
+                if (q.kanaId && SEION_DATA.some(s => s.id === q.kanaId) && !appState.masteredIds.includes(q.kanaId)) {
+                    appState.masteredIds.push(q.kanaId);
+                    quizState.newlyMastered++;
+                }
+
+                fbBox.className = 'mt-6 p-4 rounded-xl border border-matcha/40 bg-matchaLight/60 text-ink';
+                fbTitle.innerHTML = '<i class="fa-solid fa-circle-check text-matcha mr-1.5"></i> 答對了！';
+            } else {
+                playFeedbackTone('wrong');
+                quizState.wrongList.push(q);
+                fbBox.className = 'mt-6 p-4 rounded-xl border border-sakura/40 bg-sakuraLight text-ink';
+                fbTitle.innerHTML = `<i class="fa-solid fa-circle-xmark text-sakura mr-1.5"></i> 正確答案是：${q.correctAnswer}`;
+            }
+
+            fbDetail.textContent = q.explanation;
+            fbBox.classList.remove('hidden');
+            saveProgress();
+            renderLearnSection(); // 背景同步更新熟練度徽章
+        }
+
+        function nextQuizQuestion() {
+            quizState.currentIndex++;
+            if (quizState.currentIndex < quizState.questions.length) {
+                renderQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quizActivePanel').classList.add('hidden');
+            document.getElementById('quizResultPanel').classList.remove('hidden');
+
+            document.getElementById('resultScore').textContent = quizState.score;
+            document.getElementById('resultCorrectCount').textContent = `${quizState.correctCount}/${quizState.questions.length}`;
+            document.getElementById('resultNewMastered').textContent = `+${quizState.newlyMastered}`;
+
+            const commentEl = document.getElementById('resultComment');
+            if (quizState.score === 100) {
+                commentEl.textContent = '滿分全對！你對這些假名的判讀已經爐火純青了！';
+            } else if (quizState.score >= 70) {
+                commentEl.textContent = '表現非常優秀！再多練習幾次就能完全反射判讀囉！';
+            } else {
+                commentEl.textContent = '別氣餒，剛開始學五十音最需要重複刺激，看看下方的錯題再挑戰一次吧！';
+            }
+
+            // 錯題列表
+            const wrongSec = document.getElementById('wrongAnswersSection');
+            const wrongListEl = document.getElementById('wrongAnswersList');
+            if (quizState.wrongList.length > 0) {
+                wrongSec.classList.remove('hidden');
+                wrongListEl.innerHTML = quizState.wrongList.map(w => `
+                    <div onclick="speakJapanese('${w.speakText}')" class="p-2.5 rounded-xl bg-white border border-sakura/20 flex items-center justify-between cursor-pointer hover:border-sakura transition">
+                        <div>
+                            <span class="font-jp font-bold text-base text-ink mr-2">${w.isAudioOnly ? w.correctAnswer : w.displayChar}</span>
+                            <span class="text-xs font-mono text-sakura font-bold">→ ${w.correctAnswer}</span>
+                        </div>
+                        <i class="fa-solid fa-volume-high text-stone-400 text-xs"></i>
+                    </div>
+                `).join('');
+            } else {
+                wrongSec.classList.add('hidden');
+            }
+        }
+
+        function quitQuiz() {
+            backToQuizSetup();
+        }
+
+        function backToQuizSetup() {
+            document.getElementById('quizActivePanel').classList.add('hidden');
+            document.getElementById('quizResultPanel').classList.add('hidden');
+            document.getElementById('quizSetupPanel').classList.remove('hidden');
+        }
+
+        // ----------------------------------------------------------------
+        // 10. 初始化應用程式
+        // ----------------------------------------------------------------
+        window.onload = function() {
+            initSpeechVoices();
+            loadProgress();
+            renderLearnSection();
+        };
+    </script>
+</body>
+</html>
