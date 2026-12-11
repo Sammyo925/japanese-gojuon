@@ -311,7 +311,6 @@
                             </div>
                             <p class="text-xs text-stone-500 mt-1">顯示假名，選出正確的羅馬拼音</p>
                         </button>
-
                         <button onclick="selectQuizType('listen_kana')" id="qtype-listen_kana" class="qtype-btn p-3.5 rounded-xl border-2 border-stone-200 hover:border-stone-300 text-left transition">
                             <div class="font-bold text-sm text-ink flex items-center justify-between">
                                 <span><i class="fa-solid fa-headphones text-indigoJp mr-2"></i>聽音辨字（聽力）</span>
@@ -319,27 +318,25 @@
                             </div>
                             <p class="text-xs text-stone-500 mt-1">聆聽日語發音，選出對應的假名</p>
                         </button>
-
                         <button onclick="selectQuizType('match_kana')" id="qtype-match_kana" class="qtype-btn p-3.5 rounded-xl border-2 border-stone-200 hover:border-stone-300 text-left transition">
                             <div class="font-bold text-sm text-ink flex items-center justify-between">
                                 <span><i class="fa-solid fa-right-left text-goldJp mr-2"></i>平片假名配對</span>
                                 <i class="fa-solid fa-circle-check text-matcha check-icon hidden"></i>
                             </div>
-                            <p class="text-xs text-stone-500 mt-1">平假名與片假名互相轉換判讀</p>
+                            <p class="text-xs text-stone-500 mt-1">看到平假名，選出對應的片假名（反之亦然）</p>
                         </button>
-
                         <button onclick="selectQuizType('confusing_only')" id="qtype-confusing_only" class="qtype-btn p-3.5 rounded-xl border-2 border-stone-200 hover:border-stone-300 text-left transition">
                             <div class="font-bold text-sm text-ink flex items-center justify-between">
                                 <span><i class="fa-solid fa-eye text-sakura mr-2"></i>易混淆字形專攻</span>
                                 <i class="fa-solid fa-circle-check text-matcha check-icon hidden"></i>
                             </div>
-                            <p class="text-xs text-stone-500 mt-1">專考 シ/ツ、ソ/ン、ぬ/め 等雙胞胎字</p>
+                            <p class="text-xs text-stone-500 mt-1">專練 シ/ツ、ソ/ン、ぬ/め 等雙胞胎假名</p>
                         </button>
                     </div>
                 </div>
 
-                <!-- 2. 選擇字體與範圍 -->
-                <div id="quizScopeSection" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 2. 選擇字體與多選測驗範圍 -->
+                <div id="quizScopeSection" class="space-y-4">
                     <div>
                         <label class="block text-sm font-bold text-ink mb-2">2. 測驗字體</label>
                         <select id="quizScriptSelect" class="w-full p-3 rounded-xl border border-stone-200 bg-stone-50 text-sm font-medium focus:outline-none focus:border-matcha">
@@ -348,23 +345,50 @@
                             <option value="katakana">僅測驗 片假名 (アイウ)</option>
                         </select>
                     </div>
+
                     <div>
-                        <label class="block text-sm font-bold text-ink mb-2">3. 測驗範圍</label>
-                        <select id="quizRangeSelect" class="w-full p-3 rounded-xl border border-stone-200 bg-stone-50 text-sm font-medium focus:outline-none focus:border-matcha">
-                            <option value="all_seion">全部清音 (46字)</option>
-                            <option value="row_0">第1課：あ行 (a-o)</option>
-                            <option value="row_1">第2課：か行 (ka-ko)</option>
-                            <option value="row_2">第3課：さ行 (sa-so)</option>
-                            <option value="row_3">第4課：た行 (ta-to)</option>
-                            <option value="row_4">第5課：な行 (na-no)</option>
-                            <option value="row_5">第6課：は行 (ha-ho)</option>
-                            <option value="row_6">第7課：ま行 (ma-mo)</option>
-                            <option value="row_7">第8課：や行 (ya-yo)</option>
-                            <option value="row_8">第9課：ら行 (ra-ro)</option>
-                            <option value="row_9">第10課：わ行·ん (wa-n)</option>
-                            <option value="dakuon">濁音 · 半濁音 (が-ぽ)</option>
-                            <option value="youon">拗音 (きゃ-りょ)</option>
-                        </select>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <label class="text-sm font-bold text-ink">3. 測驗範圍（可自由多選組合）</label>
+                            <span id="selectedRangeSummary" class="text-xs font-bold px-2.5 py-1 rounded-full bg-matchaLight text-matcha">
+                                已選 10 個範圍，共 46 個假名
+                            </span>
+                        </div>
+
+                        <!-- 快捷選擇按鈕列 -->
+                        <div class="flex flex-wrap gap-1.5 mb-3">
+                            <button type="button" onclick="applyRangePreset('all_seion')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-matcha hover:text-white text-stone-700 text-xs font-bold transition">
+                                全選清音 (46字)
+                            </button>
+                            <button type="button" onclick="applyRangePreset('all')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-indigoJp hover:text-white text-stone-700 text-xs font-bold transition">
+                                全部全選 (104字)
+                            </button>
+                            <button type="button" onclick="applyRangePreset('clear')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-sakura hover:text-white text-stone-600 text-xs font-medium transition">
+                                清除重選
+                            </button>
+                        </div>
+
+                        <!-- 清音 10 行多選區 -->
+                        <div class="p-3.5 rounded-2xl bg-washi border border-stone-200/80 space-y-3">
+                            <div>
+                                <div class="text-xs font-bold text-stone-500 mb-2">清音（各行可複選）</div>
+                                <div id="seionRangeChips" class="grid grid-cols-5 gap-1.5 sm:gap-2">
+                                    <!-- JS 動態生成 10 行切換按鈕 -->
+                                </div>
+                            </div>
+
+                            <div class="pt-2.5 border-t border-stone-200/70">
+                                <div class="text-xs font-bold text-stone-500 mb-2">進階發音（濁音 · 半濁音 · 拗音）</div>
+                                <div id="advancedRangeChips" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <!-- JS 動態生成進階範圍切換按鈕 -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 未選擇任何範圍時的提示訊息 -->
+                        <div id="rangeEmptyWarning" class="hidden mt-2 p-2.5 rounded-xl bg-sakuraLight border border-sakura/30 text-sakura text-xs font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span>請至少勾選 1 個測驗範圍才能開始測驗喔！</span>
+                        </div>
                     </div>
                 </div>
 
@@ -1108,20 +1132,23 @@
 
         function startRowQuiz() {
             switchTab('quiz');
-            document.getElementById('quizRangeSelect').value = `row_${appState.currentRow}`;
+            selectedQuizRanges = new Set([`row_${appState.currentRow}`]);
+            renderRangeSelector();
             startQuiz();
         }
 
         // ----------------------------------------------------------------
-        // 6. 分頁 2：完整五十音總覽表渲染
+        // 6. 分頁 2：完整五十音總覽表渲染 (清音/濁音/拗音)
         // ----------------------------------------------------------------
         function setChartCategory(cat) {
             appState.chartCategory = cat;
             ['seion', 'dakuon', 'youon'].forEach(c => {
                 const btn = document.getElementById(`cat-${c}`);
-                btn.className = c === cat 
-                    ? 'chart-cat-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-ink shadow-sm transition'
-                    : 'chart-cat-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-stone-600 hover:text-ink transition';
+                if (c === cat) {
+                    btn.className = 'chart-cat-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-ink shadow-sm transition';
+                } else {
+                    btn.className = 'chart-cat-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-stone-600 hover:text-ink transition';
+                }
             });
             renderChartSection();
         }
@@ -1130,114 +1157,100 @@
             appState.chartDisplay = disp;
             ['both', 'hiragana', 'katakana'].forEach(d => {
                 const btn = document.getElementById(`disp-${d}`);
-                btn.className = d === disp
-                    ? 'chart-disp-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-matcha text-white shadow-sm transition'
-                    : 'chart-disp-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-ink transition';
+                if (d === disp) {
+                    btn.className = 'chart-disp-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-matcha text-white shadow-sm transition';
+                } else {
+                    btn.className = 'chart-disp-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-ink transition';
+                }
             });
             renderChartSection();
         }
 
         function renderChartSection() {
             const container = document.getElementById('chartGridContainer');
+            if (!container) return;
+
+            const cat = appState.chartCategory;
             const disp = appState.chartDisplay;
 
-            if (appState.chartCategory === 'seion') {
-                // 5 欄 (あ段~お段) x 11 列 (あ行~わ行 + ん)
-                const colHeaders = ['あ段 (a)', 'い段 (i)', 'う段 (u)', 'え段 (e)', 'お段 (o)'];
-                const rowLabels = ['あ行', 'か行', 'さ行', 'た行', 'な行', 'は行', 'ま行', 'や行', 'ら行', 'わ行', '撥音'];
+            if (cat === 'seion' || cat === 'dakuon') {
+                const isSeion = cat === 'seion';
+                const dataList = isSeion ? SEION_DATA : DAKUON_DATA;
+                const rowLabels = isSeion
+                    ? ['あ行', 'か行', 'さ行', 'た行', 'な行', 'は行', 'ま行', 'や行', 'ら行', 'わ行', '撥音']
+                    : ['が行', 'ざ行', 'だ行', 'ば行', 'ぱ行'];
+                const colHeaders = ['a 段', 'i 段', 'u 段', 'e 段', 'o 段'];
 
-                let html = `<div class="grid grid-cols-6 gap-1.5 sm:gap-2.5">`;
-                // 表頭
-                html += `<div class="p-2 text-center text-xs font-bold text-stone-400 flex items-center justify-center">行＼段</div>`;
-                colHeaders.forEach(h => {
-                    html += `<div class="p-2 text-center text-xs font-bold text-matcha bg-matchaLight/50 rounded-xl">${h}</div>`;
+                let html = `<div class="grid grid-cols-6 gap-1.5 sm:gap-2.5 text-center">`;
+                html += `<div class="p-2 text-xs font-bold text-stone-400 flex items-center justify-center">行＼段</div>`;
+                colHeaders.forEach(ch => {
+                    html += `<div class="p-2 rounded-lg bg-sand/70 text-xs font-bold text-stone-600">${ch}</div>`;
                 });
 
-                // 11 列內容
-                for (let r = 0; r <= 10; r++) {
-                    html += `<div class="p-2 text-center text-xs font-bold text-stone-500 bg-sand/70 rounded-xl flex items-center justify-center font-jp">${rowLabels[r]}</div>`;
-                    for (let c = 0; c < 5; c++) {
-                        const item = SEION_DATA.find(k => k.row === r && k.col === c);
+                rowLabels.forEach((rLabel, rIdx) => {
+                    html += `<div class="p-2 rounded-lg bg-sand/50 text-xs font-bold text-stone-600 flex items-center justify-center font-jp">${rLabel}</div>`;
+                    for (let cIdx = 0; cIdx < 5; cIdx++) {
+                        const item = dataList.find(k => k.row === rIdx && k.col === cIdx);
                         if (!item) {
-                            html += `<div class="rounded-xl bg-stone-50/60 border border-dashed border-stone-200/60"></div>`;
+                            html += `<div class="rounded-xl bg-stone-50/70 border border-dashed border-stone-200/70 min-h-[68px] sm:min-h-[76px]"></div>`;
                         } else {
-                            html += buildChartCellHTML(item, 'seion', disp);
+                            const isMastered = isSeion && appState.masteredIds.includes(item.id);
+                            html += renderChartCell(item, cat, disp, isMastered);
                         }
                     }
-                }
-                html += `</div>`;
-                container.innerHTML = html;
-
-            } else if (appState.chartCategory === 'dakuon') {
-                const colHeaders = ['a 段', 'i 段', 'u 段', 'e 段', 'o 段'];
-                const rowLabels = ['が行 (G)', 'ざ行 (Z)', 'だ行 (D)', 'ば行 (B)', 'ぱ行 (P)'];
-
-                let html = `<div class="grid grid-cols-6 gap-1.5 sm:gap-2.5">`;
-                html += `<div class="p-2 text-center text-xs font-bold text-stone-400 flex items-center justify-center">行＼段</div>`;
-                colHeaders.forEach(h => {
-                    html += `<div class="p-2 text-center text-xs font-bold text-indigoJp bg-indigoJp/10 rounded-xl">${h}</div>`;
                 });
-
-                for (let r = 0; r < 5; r++) {
-                    html += `<div class="p-2 text-center text-xs font-bold text-stone-600 bg-sand/70 rounded-xl flex items-center justify-center">${rowLabels[r]}</div>`;
-                    for (let c = 0; c < 5; c++) {
-                        const item = DAKUON_DATA.find(k => k.row === r && k.col === c);
-                        html += buildChartCellHTML(item, 'dakuon', disp);
-                    }
-                }
                 html += `</div>`;
                 container.innerHTML = html;
-
-            } else if (appState.chartCategory === 'youon') {
-                const colHeaders = ['ゃ (ya)', 'ゅ (yu)', 'ょ (yo)'];
+            } else if (cat === 'youon') {
                 const rowLabels = ['きゃ行', 'しゃ行', 'ちゃ行', 'にゃ行', 'ひゃ行', 'みゃ行', 'りゃ行', 'ぎゃ行', 'じゃ行', 'びゃ行', 'ぴゃ行'];
+                const colHeaders = ['ゃ (ya)', 'ゅ (yu)', 'ょ (yo)'];
 
-                let html = `<div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-3xl mx-auto">`;
-                html += `<div class="p-2 text-center text-xs font-bold text-stone-400 flex items-center justify-center">拗音組合</div>`;
-                colHeaders.forEach(h => {
-                    html += `<div class="p-2 text-center text-xs font-bold text-goldJp bg-goldJp/10 rounded-xl font-jp">${h}</div>`;
+                let html = `<div class="grid grid-cols-4 gap-2 sm:gap-3 text-center max-w-2xl mx-auto">`;
+                html += `<div class="p-2 text-xs font-bold text-stone-400 flex items-center justify-center">行＼拗音</div>`;
+                colHeaders.forEach(ch => {
+                    html += `<div class="p-2 rounded-lg bg-sand/70 text-xs font-bold text-stone-600">${ch}</div>`;
                 });
 
-                for (let r = 0; r < 11; r++) {
-                    html += `<div class="p-2 text-center text-xs font-bold text-stone-600 bg-sand/70 rounded-xl flex items-center justify-center font-jp">${rowLabels[r]}</div>`;
-                    for (let c = 0; c < 3; c++) {
-                        const item = YOUON_DATA.find(k => k.row === r && k.col === c);
-                        html += buildChartCellHTML(item, 'youon', disp);
+                rowLabels.forEach((rLabel, rIdx) => {
+                    html += `<div class="p-2 rounded-lg bg-sand/50 text-xs font-bold text-stone-600 flex items-center justify-center font-jp">${rLabel}</div>`;
+                    for (let cIdx = 0; cIdx < 3; cIdx++) {
+                        const item = YOUON_DATA.find(k => k.row === rIdx && k.col === cIdx);
+                        if (item) {
+                            html += renderChartCell(item, 'youon', disp, false);
+                        }
                     }
-                }
+                });
                 html += `</div>`;
                 container.innerHTML = html;
             }
         }
 
-        function buildChartCellHTML(item, category, disp) {
-            const isMastered = category === 'seion' && appState.masteredIds.includes(item.id);
-            let mainCharHTML = '';
-
+        function renderChartCell(item, cat, disp, isMastered) {
+            let mainContent = '';
             if (disp === 'both') {
-                mainCharHTML = `
-                    <div class="flex items-baseline justify-center gap-1 sm:gap-1.5">
+                mainContent = `
+                    <div class="flex items-baseline justify-center gap-1.5">
                         <span class="font-jp text-xl sm:text-2xl font-bold text-ink">${item.h}</span>
-                        <span class="font-jp text-sm sm:text-base font-medium text-indigoJp">${item.k}</span>
+                        <span class="font-jp text-base sm:text-lg font-medium text-indigoJp">${item.k}</span>
                     </div>
                 `;
             } else if (disp === 'hiragana') {
-                mainCharHTML = `<div class="font-jp text-2xl sm:text-3xl font-bold text-ink">${item.h}</div>`;
+                mainContent = `<div class="font-jp text-2xl sm:text-3xl font-bold text-ink">${item.h}</div>`;
             } else {
-                mainCharHTML = `<div class="font-jp text-2xl sm:text-3xl font-bold text-indigoJp">${item.k}</div>`;
+                mainContent = `<div class="font-jp text-2xl sm:text-3xl font-bold text-indigoJp">${item.k}</div>`;
             }
 
             return `
-                <div onclick="speakJapanese('${item.h}')" 
-                    class="relative group p-2 sm:p-3 rounded-xl border ${isMastered ? 'border-matcha/50 bg-matchaLight/25' : 'border-stone-200/80 bg-washi/60 hover:bg-white'} hover:border-matcha hover:shadow-sm transition cursor-pointer flex flex-col items-center justify-center">
-                    ${isMastered ? `<span class="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-matcha"></span>` : ''}
-                    <button onclick="openKanaModal('${item.id}', '${category}', event)" 
-                        class="absolute top-1 right-1 w-6 h-6 rounded-lg text-stone-300 hover:text-matcha hover:bg-stone-100 flex items-center justify-center text-[11px] transition"
-                        title="查看字源與記憶口訣">
+                <div onclick="speakJapanese('${item.h}')"
+                    class="relative group rounded-xl p-2 sm:p-2.5 border ${isMastered ? 'border-matcha/50 bg-matchaLight/20' : 'border-stone-200/80 bg-white'} hover:border-matcha hover:shadow-sm cursor-pointer transition flex flex-col items-center justify-center min-h-[68px] sm:min-h-[76px]">
+                    ${isMastered ? `<span class="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-matcha" title="已熟練"></span>` : ''}
+                    <button onclick="openKanaModal('${item.id}', '${cat}', event)"
+                        class="absolute top-1 right-1 w-5 h-5 rounded-md text-stone-300 hover:text-matcha hover:bg-stone-100 flex items-center justify-center text-[10px] transition"
+                        title="查看字源與詳情">
                         <i class="fa-solid fa-book-open"></i>
                     </button>
-                    ${mainCharHTML}
-                    <span class="text-[11px] font-mono font-medium text-stone-500 mt-0.5">${item.r}</span>
+                    ${mainContent}
+                    <div class="text-[11px] font-mono text-stone-400 group-hover:text-matcha mt-0.5">${item.r}</div>
                 </div>
             `;
         }
@@ -1247,27 +1260,27 @@
         // ----------------------------------------------------------------
         function renderConfusingSection() {
             const container = document.getElementById('confusingGroupsContainer');
+            if (!container) return;
+
             container.innerHTML = CONFUSING_GROUPS.map(group => `
-                <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-xs flex flex-col justify-between space-y-4">
+                <div class="bg-white rounded-2xl p-5 shadow-xs border border-stone-200/80 flex flex-col justify-between space-y-4">
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-1.5">
-                            <span class="px-2.5 py-0.5 rounded-full bg-sakuraLight text-sakura text-[11px] font-bold">${group.tag}</span>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-sakuraLight text-sakura text-xs font-bold">${group.tag}</span>
                         </div>
                         <h3 class="text-base sm:text-lg font-bold text-ink">${group.title}</h3>
-                        <p class="text-xs sm:text-sm text-stone-600 mt-2 bg-washi p-3 rounded-xl border border-stone-200/70 leading-relaxed">
-                            <i class="fa-solid fa-key text-goldJp mr-1"></i> ${group.tip}
+                        <p class="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed bg-washi p-3 rounded-xl border border-stone-200/60">
+                            <i class="fa-solid fa-lightbulb text-goldJp mr-1"></i> ${group.tip}
                         </p>
                     </div>
 
-                    <div class="grid grid-cols-${group.items.length} gap-3">
+                    <div class="grid grid-cols-${group.items.length} gap-2.5">
                         ${group.items.map(it => `
-                            <div onclick="speakJapanese('${it.char}')" class="kana-grid-box p-3 rounded-xl border border-stone-200 hover:border-sakura cursor-pointer transition text-center group">
+                            <div onclick="speakJapanese('${it.char}')"
+                                class="kana-grid-box rounded-xl border border-stone-200 hover:border-sakura p-3 text-center cursor-pointer transition group">
                                 <div class="font-jp text-4xl sm:text-5xl font-bold text-ink group-hover:scale-105 transition-transform">${it.char}</div>
-                                <div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sand font-mono text-xs font-bold text-ink">
-                                    <span>${it.r}</span>
-                                    <i class="fa-solid fa-volume-low text-matcha text-[10px]"></i>
-                                </div>
-                                <p class="text-[11px] text-stone-500 mt-2 leading-snug">${it.hint}</p>
+                                <div class="mt-1.5 inline-block px-2 py-0.5 rounded bg-sand font-mono font-bold text-xs text-sakura">${it.r}</div>
+                                <p class="text-[11px] text-stone-500 mt-1.5 leading-snug">${it.hint}</p>
                             </div>
                         `).join('')}
                     </div>
@@ -1282,50 +1295,45 @@
         }
 
         // ----------------------------------------------------------------
-        // 8. 詳細記憶卡 Modal 邏輯
+        // 8. 假名詳細記憶卡與筆順動畫彈窗 (Modal)
         // ----------------------------------------------------------------
         function openKanaModal(id, category = 'seion', event = null) {
             if (event) event.stopPropagation();
-            let pool = SEION_DATA;
-            if (category === 'dakuon') pool = DAKUON_DATA;
-            if (category === 'youon') pool = YOUON_DATA;
 
-            const item = pool.find(k => k.id === id);
+            let item = null;
+            let badgeText = '';
+            if (category === 'seion') {
+                item = SEION_DATA.find(k => k.id === id);
+                const lesson = LESSON_INFO.find(l => l.id === 9 ? (item.row === 9 || item.row === 10) : l.id === item.row);
+                badgeText = `${lesson ? lesson.rowName : '清音'} · 清音`;
+            } else if (category === 'dakuon') {
+                item = DAKUON_DATA.find(k => k.id === id);
+                badgeText = item && item.row === 4 ? 'ぱ行 · 半濁音' : '濁音';
+            } else if (category === 'youon') {
+                item = YOUON_DATA.find(k => k.id === id);
+                badgeText = '拗音組合';
+            }
+
             if (!item) return;
+            appState.modalItem = { item, category };
 
-            appState.modalItem = { ...item, category };
-
-            // 填入資料
+            document.getElementById('modalRowBadge').textContent = badgeText;
             document.getElementById('modalHiragana').textContent = item.h;
             document.getElementById('modalKatakana').textContent = item.k;
             document.getElementById('modalRomaji').textContent = item.r;
             document.getElementById('modalMnemonic').textContent = item.mnemonic;
+            document.getElementById('modalOrigin').textContent = item.origin ? `字源：${item.origin}` : (item.base ? `組成：${item.base}` : '組合發音');
+            document.getElementById('modalStrokeInfo').textContent = item.strokes ? `筆畫數：${item.strokes}` : '點擊字卡聆聽發音';
+            document.getElementById('modalExWord').textContent = item.ex;
+            document.getElementById('modalExMeaning').textContent = `（${item.exMean}）`;
 
+            // 熟練標記按鈕（僅清音顯示）
+            const masterBtn = document.getElementById('modalMasterBtn');
             if (category === 'seion') {
-                const lesson = LESSON_INFO[item.row === 10 ? 9 : item.row];
-                document.getElementById('modalRowBadge').textContent = `${lesson.rowName} · 清音`;
-                document.getElementById('modalOrigin').textContent = `字源：${item.origin}`;
-                document.getElementById('modalStrokeInfo').textContent = `筆畫數：${item.strokes}`;
-                document.getElementById('modalMasterBtn').classList.remove('hidden');
-                updateModalMasterBtn();
-            } else if (category === 'dakuon') {
-                document.getElementById('modalRowBadge').textContent = '濁音 / 半濁音';
-                document.getElementById('modalOrigin').textContent = `組成：${item.base}`;
-                document.getElementById('modalStrokeInfo').textContent = '右上角附加濁點/半濁點';
-                document.getElementById('modalMasterBtn').classList.add('hidden');
+                masterBtn.classList.remove('hidden');
+                updateModalMasterBtnUI();
             } else {
-                document.getElementById('modalRowBadge').textContent = '拗音組合';
-                document.getElementById('modalOrigin').textContent = 'い段假名 ＋ 小寫 ゃ/ゅ/ょ';
-                document.getElementById('modalStrokeInfo').textContent = '兩字合為一拍快速連讀';
-                document.getElementById('modalMasterBtn').classList.add('hidden');
-            }
-
-            if (item.ex) {
-                document.getElementById('modalExampleBox').classList.remove('hidden');
-                document.getElementById('modalExWord').textContent = item.ex;
-                document.getElementById('modalExMeaning').textContent = `（${item.exMean}）`;
-            } else {
-                document.getElementById('modalExampleBox').classList.add('hidden');
+                masterBtn.classList.add('hidden');
             }
 
             document.getElementById('kanaDetailModal').classList.remove('hidden');
@@ -1333,16 +1341,37 @@
             speakJapanese(item.h);
         }
 
-        function closeKanaModal() {
-            document.getElementById('kanaDetailModal').classList.add('hidden');
+        function updateModalMasterBtnUI() {
+            if (!appState.modalItem) return;
+            const isMastered = appState.masteredIds.includes(appState.modalItem.item.id);
+            const btn = document.getElementById('modalMasterBtn');
+            if (isMastered) {
+                btn.className = 'px-3 py-1 rounded-full text-xs font-bold border border-matcha bg-matcha text-white transition flex items-center gap-1';
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>已熟練</span>';
+            } else {
+                btn.className = 'px-3 py-1 rounded-full text-xs font-bold border border-stone-300 text-stone-600 hover:border-matcha hover:text-matcha transition flex items-center gap-1';
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>標記已熟練</span>';
+            }
+        }
+
+        function toggleCurrentModalMastery() {
+            if (!appState.modalItem || appState.modalItem.category !== 'seion') return;
+            toggleMastery(appState.modalItem.item.id);
+            updateModalMasterBtnUI();
+        }
+
+        function closeKanaModal(event) {
+            if (!event || event.target.id === 'kanaDetailModal') {
+                document.getElementById('kanaDetailModal').classList.add('hidden');
+            }
         }
 
         function playModalAudio() {
-            if (appState.modalItem) speakJapanese(appState.modalItem.h);
+            if (appState.modalItem) speakJapanese(appState.modalItem.item.h);
         }
 
         function playModalExampleAudio() {
-            if (appState.modalItem && appState.modalItem.ex) speakJapanese(appState.modalItem.ex);
+            if (appState.modalItem) speakJapanese(appState.modalItem.item.ex);
         }
 
         function triggerStrokeReplay() {
@@ -1350,33 +1379,23 @@
             const kEl = document.getElementById('modalKatakana');
             hEl.classList.remove('animate-stroke');
             kEl.classList.remove('animate-stroke');
-            void hEl.offsetWidth; // 觸發 reflow
+            void hEl.offsetWidth; // 觸發重繪
             hEl.classList.add('animate-stroke');
             kEl.classList.add('animate-stroke');
         }
 
-        function updateModalMasterBtn() {
-            if (!appState.modalItem || appState.modalItem.category !== 'seion') return;
-            const isMastered = appState.masteredIds.includes(appState.modalItem.id);
-            const btn = document.getElementById('modalMasterBtn');
-            if (isMastered) {
-                btn.className = 'px-3 py-1 rounded-full text-xs font-bold border border-matcha bg-matcha text-white transition flex items-center gap-1';
-                btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>已熟練</span>';
-            } else {
-                btn.className = 'px-3 py-1 rounded-full text-xs font-bold border border-stone-300 bg-white text-stone-600 hover:border-matcha hover:text-matcha transition flex items-center gap-1';
-                btn.innerHTML = '<i class="fa-solid fa-plus"></i> <span>標記已熟練</span>';
-            }
-        }
-
-        function toggleCurrentModalMastery() {
-            if (!appState.modalItem || appState.modalItem.category !== 'seion') return;
-            toggleMastery(appState.modalItem.id);
-            updateModalMasterBtn();
-        }
-
         // ----------------------------------------------------------------
-        // 9. 分頁 4：互動式測驗系統引擎
+        // 9. 分頁 4：互動式測驗系統引擎 (支援多選範圍與自動湊題防呆)
         // ----------------------------------------------------------------
+        const ADVANCED_RANGES = [
+            { id: 'dakuon', label: '濁音（が・ざ・だ・ば行）', count: 20 },
+            { id: 'handakuon', label: '半濁音（ぱ行）', count: 5 },
+            { id: 'youon', label: '拗音（きゃ～りょ）', count: 33 }
+        ];
+
+        // 預設全選清音 10 行
+        let selectedQuizRanges = new Set(LESSON_INFO.map(l => `row_${l.id}`));
+
         let quizState = {
             type: 'read_romaji', // read_romaji, listen_kana, match_kana, confusing_only
             questions: [],
@@ -1387,6 +1406,79 @@
             newlyMastered: 0,
             answered: false
         };
+
+        // 渲染多選範圍按鈕組與即時字數統計
+        function renderRangeSelector() {
+            const seionContainer = document.getElementById('seionRangeChips');
+            const advContainer = document.getElementById('advancedRangeChips');
+            if (!seionContainer || !advContainer) return;
+
+            seionContainer.innerHTML = LESSON_INFO.map(lesson => {
+                const key = `row_${lesson.id}`;
+                const active = selectedQuizRanges.has(key);
+                const shortName = lesson.rowName.replace('·ん', '');
+                return `
+                    <button type="button" onclick="toggleQuizRange('${key}')"
+                        class="py-2 px-1.5 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1
+                        ${active
+                            ? 'bg-matcha text-white border-matcha shadow-2xs'
+                            : 'bg-white text-stone-600 border-stone-200 hover:border-matcha/60'}">
+                        <i class="fa-solid ${active ? 'fa-square-check' : 'fa-square'} text-[11px] ${active ? 'text-white' : 'text-stone-300'}"></i>
+                        <span class="font-jp">${shortName}</span>
+                    </button>
+                `;
+            }).join('');
+
+            advContainer.innerHTML = ADVANCED_RANGES.map(item => {
+                const active = selectedQuizRanges.has(item.id);
+                return `
+                    <button type="button" onclick="toggleQuizRange('${item.id}')"
+                        class="py-2 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-between
+                        ${active
+                            ? 'bg-indigoJp text-white border-indigoJp shadow-2xs'
+                            : 'bg-white text-stone-600 border-stone-200 hover:border-indigoJp/60'}">
+                        <span class="flex items-center gap-1.5">
+                            <i class="fa-solid ${active ? 'fa-square-check' : 'fa-square'} text-[11px] ${active ? 'text-white' : 'text-stone-300'}"></i>
+                            <span>${item.label}</span>
+                        </span>
+                        <span class="text-[10px] opacity-80">${item.count}字</span>
+                    </button>
+                `;
+            }).join('');
+
+            // 更新統計摘要與隱藏警告
+            const pool = getQuizPool();
+            const summaryEl = document.getElementById('selectedRangeSummary');
+            const warnEl = document.getElementById('rangeEmptyWarning');
+            if (selectedQuizRanges.size === 0) {
+                summaryEl.textContent = '尚未選擇任何範圍';
+                summaryEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-sakuraLight text-sakura';
+            } else {
+                summaryEl.textContent = `已選 ${selectedQuizRanges.size} 個範圍，共 ${pool.length} 個假名`;
+                summaryEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-matchaLight text-matcha';
+                if (warnEl) warnEl.classList.add('hidden');
+            }
+        }
+
+        function toggleQuizRange(rangeKey) {
+            if (selectedQuizRanges.has(rangeKey)) {
+                selectedQuizRanges.delete(rangeKey);
+            } else {
+                selectedQuizRanges.add(rangeKey);
+            }
+            renderRangeSelector();
+        }
+
+        function applyRangePreset(preset) {
+            selectedQuizRanges.clear();
+            if (preset === 'all_seion') {
+                LESSON_INFO.forEach(l => selectedQuizRanges.add(`row_${l.id}`));
+            } else if (preset === 'all') {
+                LESSON_INFO.forEach(l => selectedQuizRanges.add(`row_${l.id}`));
+                ADVANCED_RANGES.forEach(a => selectedQuizRanges.add(a.id));
+            }
+            renderRangeSelector();
+        }
 
         function selectQuizType(type) {
             quizState.type = type;
@@ -1411,16 +1503,25 @@
             }
         }
 
+        // 依據多選集合組合題庫池
         function getQuizPool() {
-            const range = document.getElementById('quizRangeSelect').value;
-            if (range === 'all_seion') return [...SEION_DATA];
-            if (range === 'dakuon') return [...DAKUON_DATA];
-            if (range === 'youon') return [...YOUON_DATA];
-            if (range.startsWith('row_')) {
-                const r = parseInt(range.split('_')[1], 10);
-                return SEION_DATA.filter(k => r === 9 ? (k.row === 9 || k.row === 10) : k.row === r);
-            }
-            return [...SEION_DATA];
+            const pool = [];
+            selectedQuizRanges.forEach(key => {
+                if (key.startsWith('row_')) {
+                    const r = parseInt(key.split('_')[1], 10);
+                    const rowItems = SEION_DATA.filter(k => r === 9 ? (k.row === 9 || k.row === 10) : k.row === r);
+                    pool.push(...rowItems);
+                } else if (key === 'dakuon') {
+                    // 濁音 (行 0~3: が・ざ・だ・ば行，共 20 字)
+                    pool.push(...DAKUON_DATA.filter(k => k.row < 4));
+                } else if (key === 'handakuon') {
+                    // 半濁音 (行 4: ぱ行，共 5 字)
+                    pool.push(...DAKUON_DATA.filter(k => k.row === 4));
+                } else if (key === 'youon') {
+                    pool.push(...YOUON_DATA);
+                }
+            });
+            return pool;
         }
 
         function shuffleArray(arr) {
@@ -1462,19 +1563,60 @@
                     });
                 }
             } else {
-                let pool = getQuizPool();
-                // 若單行只有 3~5 字，從全清音補足干擾項池
-                const distractorPool = pool.length >= 6 ? pool : SEION_DATA;
+                const rawPool = getQuizPool();
+                // 防呆檢查：若未勾選任何範圍則顯示提示並中止
+                if (rawPool.length === 0) {
+                    const warnEl = document.getElementById('rangeEmptyWarning');
+                    if (warnEl) {
+                        warnEl.classList.remove('hidden');
+                        warnEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                    playFeedbackTone('wrong');
+                    return;
+                }
+
+                // 湊題機制：若勾選字數少於 10 題，先展開所有可出題組合（平/片假名），仍不足則循環抽題湊足 10 題
+                let expandedCandidates = [];
+                rawPool.forEach(item => {
+                    if (scriptMode === 'hiragana') {
+                        expandedCandidates.push({ item, useHiragana: true });
+                    } else if (scriptMode === 'katakana') {
+                        expandedCandidates.push({ item, useHiragana: false });
+                    } else {
+                        expandedCandidates.push({ item, useHiragana: true });
+                        expandedCandidates.push({ item, useHiragana: false });
+                    }
+                });
+
+                let deck = [];
+                while (deck.length < totalQ) {
+                    deck.push(...shuffleArray(expandedCandidates));
+                }
+                deck = deck.slice(0, totalQ);
+
+                // 干擾項池：若題庫小於 4 個字，從清音全表補充干擾選項以避免選項重複
+                const distractorPool = rawPool.length >= 4 ? rawPool : [...rawPool, ...SEION_DATA];
 
                 for (let i = 0; i < totalQ; i++) {
-                    const target = pool[i % pool.length];
-                    // 決定本題用平假名還是片假名
-                    const useHiragana = scriptMode === 'hiragana' ? true : (scriptMode === 'katakana' ? false : Math.random() > 0.5);
+                    const { item: target, useHiragana } = deck[i];
                     const targetChar = useHiragana ? target.h : target.k;
                     const oppositeChar = useHiragana ? target.k : target.h;
 
-                    // 挑選 3 個不同的干擾項
-                    const others = shuffleArray(distractorPool.filter(k => k.id !== target.id)).slice(0, 3);
+                    // 挑選 3 個不同 id 的干擾項（確保羅馬拼音與字形皆不重複）
+                    const uniqueOthers = [];
+                    const seenValues = new Set([target.r, targetChar, oppositeChar]);
+                    for (const cand of shuffleArray(distractorPool)) {
+                        if (cand.id === target.id) continue;
+                        const candChar = useHiragana ? cand.h : cand.k;
+                        const candOpp = useHiragana ? cand.k : cand.h;
+                        if (!seenValues.has(cand.r) && !seenValues.has(candChar) && !seenValues.has(candOpp)) {
+                            seenValues.add(cand.r);
+                            seenValues.add(candChar);
+                            seenValues.add(candOpp);
+                            uniqueOthers.push(cand);
+                            if (uniqueOthers.length === 3) break;
+                        }
+                    }
 
                     if (qType === 'read_romaji') {
                         questions.push({
@@ -1483,7 +1625,7 @@
                             displayChar: targetChar,
                             speakText: target.h,
                             correctAnswer: target.r,
-                            options: shuffleArray([target.r, ...others.map(o => o.r)]),
+                            options: shuffleArray([target.r, ...uniqueOthers.map(o => o.r)]),
                             explanation: `${target.h} / ${target.k} 的發音為「${target.r}」。${target.mnemonic || ''}`,
                             kanaId: target.id
                         });
@@ -1495,7 +1637,7 @@
                             isAudioOnly: true,
                             speakText: target.h,
                             correctAnswer: targetChar,
-                            options: shuffleArray([targetChar, ...others.map(o => useHiragana ? o.h : o.k)]),
+                            options: shuffleArray([targetChar, ...uniqueOthers.map(o => useHiragana ? o.h : o.k)]),
                             explanation: `剛才播放的是「${target.r}」，寫作 ${target.h}（平）/ ${target.k}（片）。`,
                             kanaId: target.id
                         });
@@ -1506,7 +1648,7 @@
                             displayChar: targetChar,
                             speakText: target.h,
                             correctAnswer: oppositeChar,
-                            options: shuffleArray([oppositeChar, ...others.map(o => useHiragana ? o.k : o.h)]),
+                            options: shuffleArray([oppositeChar, ...uniqueOthers.map(o => useHiragana ? o.k : o.h)]),
                             explanation: `平假名「${target.h}」與片假名「${target.k}」是一對，都唸作「${target.r}」。`,
                             kanaId: target.id
                         });
@@ -1514,7 +1656,7 @@
                 }
             }
 
-            quizState.questions = shuffleArray(questions);
+            quizState.questions = questions;
             quizState.currentIndex = 0;
             quizState.score = 0;
             quizState.correctCount = 0;
@@ -1690,6 +1832,7 @@
             initSpeechVoices();
             loadProgress();
             renderLearnSection();
+            renderRangeSelector();
         };
     </script>
 </body>
